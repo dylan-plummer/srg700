@@ -1,6 +1,8 @@
 # Strongly regular graphs with parameters (700,243,90,81) from a triplane and a Steiner triple system
 
-Graphs, code and a preprint ([`note/srg700.pdf`](note/srg700.pdf)) by Dylan Plummer, 18 December 2026.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25391694.svg)](https://doi.org/10.5281/zenodo.25391694)
+
+Graphs, code and a preprint ([`note/srg700.pdf`](note/srg700.pdf)) by Dylan Plummer. Version 1.0, 18 December 2026. Archived at [doi:10.5281/zenodo.25391694](https://doi.org/10.5281/zenodo.25391694).
 
 ## Results
 

@@ -33,7 +33,7 @@
 \author{Dylan Plummer}
 \address{Postdoctoral Fellow, Case Western Reserve University School of Medicine, Cleveland, Ohio, USA\newline ORCID 0000-0002-8901-5369}
 \email{dylan.plummer@case.edu}
-\date{18 December 2026}
+\date{Version 1.0, 18 December 2026}
 
 \subjclass[2020]{05E30, 05B05, 05B07, 05B25}
 \keywords{strongly regular graph, symmetric design, Steiner triple system, affine design, block graph, partial geometry}
@@ -315,7 +315,7 @@ Any triplane on $25$ points and any Steiner triple system on $25$ points can be 
 
 \section*{Verification}
 
-The repository \url{https://github.com/dylan-plummer/srg700} contains the graphs, the original construction package and independent checks. The script \texttt{verify\_all.sh} runs the following:
+The repository \url{https://github.com/dylan-plummer/srg700}, archived at \url{https://doi.org/10.5281/zenodo.25391694}, contains the graphs, the original construction package and independent checks. The script \texttt{verify\_all.sh} runs the following:
 \begin{itemize}
 \item the original verifier, \texttt{construct/site700/verify.py}, which uses only the standard library;
 \item \texttt{verify/files.py}, which checks the four graph files and their complements, computes automorphism groups with bliss~\cite{JK07}, and reads the core, sites, triplane, triples and affine labels off the graphs to recompute Proposition~\ref{prop:ranks} and the combinatorics of Proposition~\ref{prop:transversal};
