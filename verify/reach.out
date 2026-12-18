@@ -1,0 +1,10 @@
+63_32_16_16  q=2 d=3 |S|=6 sig=3/2 s=2 w=7 h=7  core empty(7) zeta=2  kappa=4 theta=2 rho=4 X=Cay srg(8,4,0,4)
+255_128_64_64  q=2 d=4 |S|=14 sig=7/6 s=2 w=15 h=15  core empty(15) zeta=4  kappa=8 theta=4 rho=8 X=Cay srg(16,8,0,8)
+1023_512_256_256  q=2 d=5 |S|=30 sig=15/14 s=2 w=31 h=31  core empty(31) zeta=8  kappa=16 theta=8 rho=16 X=Cay srg(32,16,0,16)
+70_27_12_9  q=3 d=2 |S|=3 sig=1/0 s=3 w=7 h=7  core empty(7) zeta=1  kappa=3 theta=1 rho=3 X=Cay srg(9,6,3,6)
+700_243_90_81  q=3 d=3 |S|=12 sig=4/3 s=3 w=25 h=25  core empty(25) zeta=3  kappa=9 theta=3 rho=9 X=Cay srg(27,18,9,18)
+221_64_24_16  q=4 d=2 |S|=4 sig=1/0 s=4 w=13 h=13  core empty(13) zeta=1  kappa=4 theta=1 rho=4 X=Cay srg(16,12,8,12)
+546_125_40_25  q=5 d=2 |S|=5 sig=1/0 s=5 w=21 h=21  core empty(21) zeta=1  kappa=5 theta=1 rho=5 X=Cay srg(25,20,15,20)
+7 configurations on 7 rows
+open rows reached: [(700, 243, 90, 81)]
+REACH PASS

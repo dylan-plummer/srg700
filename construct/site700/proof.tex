@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{144D66}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Strongly regular graphs with parameters (700,243,90,81)}]{hyperref}
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\heading}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\pageheading}[1]{\noindent{\LARGE\bfseries\color{ink}#1}\par\medskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{plain}
+\begin{document}
+\pageheading{Strongly regular graphs with parameters\\[2pt] \((700,243,90,81)\)}
+A symmetric \(2\)-\((25,9,3)\) design and a Steiner triple system on its 25 blocks suffice to construct these graphs. Each block receives a copy of \(\F_3^3\). Of the 13 parallel classes of planes in each copy, we use one for internal edges and the other 12 for the 12 triples through its block. The 25 design points supply the remaining vertices. The same idea gives the following conditional construction.
+
+\heading{1. Construction and proof}
+Let \(q\) be a prime power and \(d\ge 2\). Put \(a=q^{d-1}\), \(b=q^{d-2}\), \(w=qa-q+1\).
+Suppose that there is a symmetric \(2\)-\((w,a,b)\) design on \(P\), with blocks
+\(B_i\) indexed by \(i\in I\), and a Steiner \(2\)-\((w,q,1)\) design \(\mathcal T\) on \(I\).
+Then there is a strongly regular graph with parameters
+\[
+   \boxed{\big(w(qa+1),\;qa^2,\;a^2+(q-2)a,\;a^2\big)}.
+\]
+Take an independent set \(P\), called the core, and disjoint sites \(V_i=\F_q^d\). Join \(p\in P\) to all of \(V_i\) if \(p\in B_i\), and to none of it otherwise. Inside \(V_i\) join vectors with distinct last coordinates \(c\).
+
+A direction is a nonzero linear form up to scalar. At \(i\) assign the members of \(\mathcal T\) through \(i\) bijectively to the directions other than \(c\). There are
+\((w-1)/(q-1)=(q^d-1)/(q-1)-1\) of each. At incidence \((i,T)\), label the \(q\) level sets of the chosen form bijectively by \(\F_q\), writing \(L_{iT}(u)\) for the label of \(u\). For \(i\ne j\), take the unique \(T\) containing \(i,j\) and, for \(u\in V_i\) and \(v\in V_j\), put
+\[
+ u\sim v\quad\Longleftrightarrow\quad L_{iT}(u)=L_{jT}(v).
+\]
+The same label at \(i\) serves all other sites of \(T\). Choices at different incidences are independent.
+
+\textbf{Proof.} Each level set has size \(a\), and two in distinct directions meet in \(b\) points. Core degrees are \(a\cdot qa\). Site degrees are \(a+(q-1)a+(w-1)a=qa^2\). Write \(\delta=1\) for adjacency and \(0\) otherwise. We count common neighbors.
+\begin{itemize}
+\setlength\itemsep{3pt}
+\item Two core points have \(b\cdot qa=a^2\). A core point and a site vertex have
+\(\delta(q-1)a+(a-\delta)a=a^2+\delta(q-2)a\).
+\item Two distinct vectors at one site have \(a\) common neighbors in the core and \((q-1-\delta)a\) at the site. Exactly \((a-1)/(q-1)\) directions annihilate their difference, including \(c\) precisely when \(\delta=0\). Their external contribution is therefore
+\[
+ \left(\frac{a-1}{q-1}-(1-\delta)\right)(q-1)a.
+\]
+The total is \(a^2+\delta(q-2)a\).
+\item At distinct sites, the block intersection \(B_i\cap B_j\) gives \(b\) core vertices. Each endpoint site contributes \((q-1)b\). Each of the \(w-q\) sites outside \(T\) contributes \(b\) by independence of the two directions. Each remaining site of \(T\) contributes \(\delta a\). The sum is \(a^2+\delta(q-2)a\). \hfill\(\square\)
+\end{itemize}
+\heading{The numerical case}
+For \(q=d=3\) the counts split as follows. The middle column counts common neighbors in the site or sites occupied by the pair.
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+Pair & Core & Endpoint sites & Other sites & Total\\
+\midrule
+Two core points & \(0\) & \(0\) & \(3\cdot27\) & \(81\)\\
+Core point and vector & \(0\) & \(18\delta\) & \(9(9-\delta)\) & \(81+9\delta\)\\
+Same site & \(9\) & \(18-9\delta\) & \(18(3+\delta)\) & \(81+9\delta\)\\
+Different sites & \(3\) & \(12\) & \(22\cdot3+9\delta\) & \(81+9\delta\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\pageheading{2. Two explicit graphs on 700 vertices}
+Set \(q=d=3\), so \(w=25\), \(a=9\), \(b=3\). In both graphs the core points are numbered \(0,\ldots,24\), and the vector \((x,y,c)\in V_i\) has number \(25+27i+9x+3y+c\) with coordinates represented by \(0,1,2\).
+
+\heading{The two designs}
+Use the first matrix in \href{https://www.maths.gla.ac.uk/~es/symmdes/25-9-3}{Ted Spence's catalogue of triplanes on 25 points}. Here are all its row supports \(B_i\), with \(\mathtt{a},\ldots,\mathtt{o}\) representing \(10,\ldots,24\). Each column of the display lists five blocks.
+\begin{center}\small
+\begin{tabular}{rlrlrlrlrl}
+\toprule
+\(i\)&\(B_i\)&\(i\)&\(B_i\)&\(i\)&\(B_i\)&\(i\)&\(B_i\)&\(i\)&\(B_i\)\\
+\midrule
+0&\texttt{012345678}&5&\texttt{0569ajkno}&10&\texttt{135cegkmo}&15&\texttt{2389dikmn}&20&\texttt{257abfimo}\\
+1&\texttt{0129abcde}&6&\texttt{056dehilm}&11&\texttt{1479dhjmo}&16&\texttt{238aehjlo}&21&\texttt{3679befhk}\\
+2&\texttt{012fghijk}&7&\texttt{078bcjklm}&12&\texttt{147aeikln}&17&\texttt{246begjmn}&22&\texttt{367acdgij}\\
+3&\texttt{0349afglm}&8&\texttt{078defgno}&13&\texttt{1689bgilo}&18&\texttt{246cdfklo}&23&\texttt{4589cefij}\\
+4&\texttt{034bchino}&9&\texttt{135bdfjln}&14&\texttt{168acfhmn}&19&\texttt{2579cghln}&24&\texttt{458abdghk}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the incidence matrix \(D_{ip}=[p\in B_i]\) one checks \(DD^\top=D^\top D=6I+3J\).
+On the 25 site indices take the translates modulo 25 of
+\[
+  \{0,1,3\},\qquad \{0,4,11\},\qquad \{0,5,13\},\qquad \{0,6,15\}.
+\]
+Their differences up to sign are respectively \(\{1,2,3\},\{4,7,11\},\{5,8,12\},\{6,9,10\}\), proving the Steiner property. Number the starters \(h=0,1,2,3\) in order. The translate by \(t\), \(0\le t<25\), has ID \(25h+t\).
+
+\heading{How the graphs differ}
+At each site order its 12 incident triples by increasing ID. The base graph \(G\) uses the following labels in that order, with \(j=0,1,2\) running fastest inside each group.
+\[
+  x+jc,\qquad y+jc,\qquad x+y+jc,\qquad x-y+jc.
+\]
+For \(G'\), change only three incidences, using pairs (site, triple ID). Negate the labels at \((0,0)\) and \((0,25)\), and add 1 at \((2,2)\). All operations are over \(\F_3\).
+
+Both graphs have valency \(9\cdot27=9+18+24\cdot9=243\). For instance, vertices in distinct sites have \(3+2\cdot6+22\cdot3=81\) common neighbors outside the third site of their triple. That site contributes exactly nine more when the vertices are adjacent. By Section 1 both graphs satisfy
+\[
+       A^2=162I+9A+81J.
+\]
+Their spectra are \(243^1,18^{224},(-9)^{475}\). Their complements have parameters \((700,456,293,304)\).
+
+\heading{One linear system for both clique and coclique tests}
+Choose \(u_i\in V_i\) at each site. For each triple \(T\), impose
+\[
+             \sum_{i\in T} L_{iT}(u_i)=0.
+\]
+Three equal labels and three distinct labels both sum to zero. Thus any clique or independent set taking exactly one vertex per site must solve this system. Each permutation of \(\F_3\) is affine, so we can write it as \(Mu+e=0\) with 100 rows and 75 unknowns. Elimination over \(\F_3\) gives
+\[
+  (\operatorname{rank} M,\operatorname{rank}[M\mid e])=
+   \begin{cases}(73,73)&\text{for }G,\\(75,76)&\text{for }G'.\end{cases}
+\]
+The ranks give at most nine solutions for \(G\) and none for \(G'\).
+\newpage
+\pageheading{3. Cliques, geometry and automorphisms}
+\textbf{Any clique of size at least 25 takes exactly one vertex per site.}
+This holds for every assignment with our two fixed designs. A clique takes at most one core point and at most three vertices per site. If two vertices occur at one site, their last coordinates differ. They agree on just four assigned directions. All other occupied sites must therefore be among the eight partners in those four triples. There must be eight or nine occupied sites.
+
+With eight sites, each must supply three vertices and there must be a core point \(p\). All eight indices lie in \(J_p=\{i:p\in B_i\}\). At each index the seven other indices are covered by four triples through it, so at least three such triples lie entirely inside the eight. This gives at least \(8\cdot3/3=8\) triples in \(J_p\). Directly counting the triples in the 25 sets \(J_p\) gives respectively \(3,8,7,6,1\) sets with \(2,3,4,5,6\) triples, a contradiction.
+
+With nine sites, at most one can be a singleton since \(7\cdot3+2+1=24\). Every pair includes a site supplying at least two vertices, and all eight partners of that site must be occupied. Thus the nine indices are closed under completing triples. There is no such set. For a short exhaustive check start from each of the \(\binom{25}{3}-100=2200\) three-subsets that are not triples and repeatedly adjoin the third index for every pair already present. In every case the size exceeds nine. Any closed nine-set would contain one of these starting subsets and its closure.
+
+This leaves at most one vertex per site. A core point sees only nine sites, proving the assertion. Choosing the zero vector at every site gives a 25-clique in \(G\). The ranks in Section 2 exclude one in \(G'\). In particular the graphs are nonisomorphic. Neither has a 28-clique, as would be formed by the \(224/8\) blocks through a point of an \(S(2,9,225)\).
+
+\heading{The complementary parameters}
+Let \(S\) be an independent 25-set disjoint from \(P\). For \(v\notin S\) write \(m_v=|N(v)\cap S|\). Then
+\[
+ \sum m_v=25\cdot243=675\cdot9,\qquad
+ \sum m_v^2=25\cdot243+25\cdot24\cdot81=675\cdot9^2.
+\]
+Every \(m_v=9\). Hence \(z_i=|S\cap V_i|\) satisfies \(D^\top z=9\one\), forcing \(z=\one\) since \(D\) is invertible. The linear system therefore bounds the number of such sets by nine. A partial geometry \(\mathrm{pg}(24,18,16)\) with the complement as point graph would have \(700\cdot19/25=532\) lines, at most \(25\cdot19=475\) meeting \(P\). The other 57 or more would contradict this bound.
+
+\heading{Automorphism groups}
+For each vertex count incident triangles by the number of common neighbors of their three vertices. In both graphs each of the 25 core vertices has a histogram unique among all 700 vertices, as checked by \texttt{verify.py}. Every automorphism thus fixes the core pointwise and each site setwise by its distinct core neighborhood.
+
+On each site, equality of neighborhoods in a given other site recovers the partition for its triple. Nonadjacency within the site recovers the \(c\)-partition. Preserving the \(x,y,c\) partitions forces separate coordinate permutations, each affine over \(\F_3\). Preserving \(x+y\) and \(x+c\) forces their slopes to coincide. So the map at \(i\) is \(u_i\mapsto s_i u_i+t_i\). On every triple the induced label permutations must coincide, so all slopes equal one \(s\in\{1,-1\}\). Summing their constant terms gives \(Mt+(1-s)e=0\).
+
+For \(G'\) the ranks force \(s=1,\ t=0\). For \(G\) there are at most 18 choices. All occur via common translations of \(x,y\) and simultaneous negation, since each starter uses the same \(x,y\) coefficients at its three sites. Thus \(\mathrm{Aut}(G)\cong C_3^2\rtimes C_2\) with inversion action, and \(\mathrm{Aut}(G')=1\).
+\newpage
+\pageheading{4. Counting nonisomorphic graphs}
+Even fixing the two designs of Section 2, the construction gives more than
+\(\boldsymbol{3\cdot10^{192}}\) pairwise nonisomorphic graphs. We may require that they have no clique of size 25 and no independent 25-set disjoint from the specified core.
+
+\heading{Labelled choices}
+At each site assign the 12 available directions bijectively to its 12 triples, in \((12!)^{25}\) ways overall. For each triple choose the three permutations of the labels up to simultaneous postcomposition by the same permutation. This gives \(6^3/6=36\) choices per triple.
+
+The resulting number of distinct labelled graphs is
+\[
+                     N=(12!)^{25}36^{100}.
+\]
+Indeed, the equal-neighborhood partitions between sites recover the assigned directions. The edges between two sites recover the matching of their three parts. After fixing the labels at one site of a triple, both remaining labelings are therefore determined.
+
+For fixed directions choose independent uniform label permutations at all incidences. For a fixed vector at each site, the three labels of any triple sum to zero with probability \(1/3\), independently over the 100 triples. This property is unchanged by simultaneous relabeling, since every permutation of \(\F_3\) is affine. The expected number of solutions of the system in Section 2 is \(3^{75-100}=3^{-25}\). Hence at least \((1-3^{-25})N\) choices have no solution. By Section 3 these graphs have the claimed restrictions on cliques and independent sets.
+
+\heading{Forgetting the labels and the core}
+Fix an abstract target graph in one isomorphism class. The images of the 25 ordered core vertices have at most \((700)_{25}=700!/675!\) choices. They determine the image of every site by its neighborhood in the ordered core. In particular no assumption about uniqueness of the core is needed.
+
+For any such choice admitting an isomorphism, the target graph recovers in each site the distinguished partition and the other 12 partitions collectively. Compare the restriction of a possible isomorphism with one reference restriction to this same site. The resulting permutation of \(\F_3^3\) preserves the \(c\)-partition and permutes all 13 parallel classes of planes. There are at most
+\[
+                12\cdot 9\cdot(3!)^3=23328
+\]
+possibilities. Indeed, the preimage of the \(x\)-partition can be any of the 12 classes other than \(c\). The preimage of the \(y\)-partition must be independent of these two classes, since joint coordinate values specify a unique vector. Their span contains four directions, leaving nine choices. Permuting the three values of each coordinate now specifies the whole permutation.
+
+Each map to the target determines at most one labelled source by pulling back the edges. Dividing by the bound for all these maps gives at least
+\[
+     \frac{(1-3^{-25})(12!)^{25}\,36^{100}}{(700)_{25}\,23328^{25}}
+          >3\cdot10^{192}
+\]
+isomorphism classes, all with the same parameters.
+
+\heading{Sources and verification}
+\small
+\href{https://aeb.win.tue.nl/graphs/srg/srgtab651-700.html}{A. E. Brouwer's table, orders 651--700} lists the row with a question mark. The triplane is from \href{https://www.maths.gla.ac.uk/~es/symmdes/25-9-3}{E. Spence's data}. For related constructions from affine designs see \href{https://doi.org/10.1007/s10801-006-0030-7}{M. Muzychuk, \emph{J. Algebraic Combin.} 25 (2007), 169--187}. Here one parallel class is reserved for internal edges and a symmetric design supplies the independent core.
+
+Run \texttt{python -S verify.py} for all finite checks, including direct graph6 verification. The existence proof on pages 1--2 requires only the displayed design inputs.
+\end{document}
+

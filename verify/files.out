@@ -1,0 +1,10 @@
+srg700_243_90_81.g6: srg(700, 243, 90, 81) True; |Aut| = 18
+srg700_243_90_81_twist.g6: srg(700, 243, 90, 81) True; |Aut| = 1
+srg700_456_293_304.g6: srg(700, 456, 293, 304) True; |Aut| = 18
+srg700_456_293_304_twist.g6: srg(700, 456, 293, 304) True; |Aut| = 1
+srg700_456_293_304.g6 is the complement of srg700_243_90_81.g6: True
+srg700_456_293_304_twist.g6 is the complement of srg700_243_90_81_twist.g6: True
+srg700_243_90_81.g6: structure read off the graph (core, 25 sites, triplane, c-partitions, 100 triples, affine labels); ranks (73, 73), 9 solutions, 9 transversal 25-cliques, 0 transversal independent 25-sets
+srg700_243_90_81_twist.g6: structure read off the graph (core, 25 sites, triplane, c-partitions, 100 triples, affine labels); ranks (75, 76), 0 solutions, 0 transversal 25-cliques, 0 transversal independent 25-sets
+triples inside the 25 sets J_p: {2: 3, 3: 8, 4: 7, 5: 6, 6: 1} ; non-triples whose closure exceeds 9: 2200 of 2200
+FILES PASS

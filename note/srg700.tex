@@ -1,0 +1,350 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Strongly regular graphs with parameters (700,243,90,81) from a triplane and a Steiner triple system},pdfauthor={Dylan Plummer}}
+\usepackage{xcolor}
+\usepackage{tikz}
+% figure: values in F_3 (labels) and the four starters of the Steiner triple system
+\definecolor{valA}{HTML}{FDE725}\definecolor{valB}{HTML}{21918C}\definecolor{valC}{HTML}{440154}
+\colorlet{tySite}{black!70}\definecolor{tyE2}{HTML}{CC79A7}\definecolor{tyE3}{HTML}{E69F00}\definecolor{tyE4}{HTML}{0072B2}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\topfraction}{0.95}\renewcommand{\floatpagefraction}{0.6}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{construction}[theorem]{Construction}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\srg}{srg}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+
+\title[Strongly regular graphs with parameters $(700,243,90,81)$]{Strongly regular graphs with parameters \texorpdfstring{$(700,243,90,81)$}{(700,243,90,81)} from a triplane and a Steiner triple system}
+\author{Dylan Plummer}
+\address{Postdoctoral Fellow, Case Western Reserve University School of Medicine, Cleveland, Ohio, USA\newline ORCID 0000-0002-8901-5369}
+\email{dylan.plummer@case.edu}
+\date{18 December 2026}
+
+\subjclass[2020]{05E30, 05B05, 05B07, 05B25}
+\keywords{strongly regular graph, symmetric design, Steiner triple system, affine design, block graph, partial geometry}
+
+\begin{document}
+
+\begin{abstract}
+We construct strongly regular graphs with parameters $(700,243,90,81)$, and hence $(700,456,293,304)$, a parameter set that was open in Brouwer's table. Twenty-five independent core vertices are joined to twenty-five copies of $\F_3^3$ along the blocks of a symmetric $2$-$(25,9,3)$ design. Inside a copy, vectors are adjacent when their last coordinates differ, and copies in a common triple of a Steiner triple system are joined by matching level sets of linear forms. This is the case $q=d=3$ of a construction from a symmetric $2$-$(q^d-q+1,q^{d-1},q^{d-2})$ design and a Steiner $2$-$(q^d-q+1,q,1)$ design, which gives infinite families beyond the table; counting conditions show that no other open parameter set in the table is reached, even by natural generalizations. The parameters are those of the block graph of a Steiner system $S(2,9,225)$, but our graphs have clique number at most $25$, so they are not such block graphs, and their complements are not point graphs of partial geometries $\mathrm{pg}(24,18,16)$. With the two designs fixed, the construction gives more than $3\cdot10^{192}$ isomorphism classes.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Brouwer's table~\cite{BrT} lists the parameter set $(700,243,90,81)$ as open, with the comment ``$S(2,9,225)$?''. A Steiner system $S(2,9,225)$ has $700$ blocks, every point lies on $28$ of them, and joining two blocks when they meet gives a strongly regular graph with exactly these parameters~\cite{BvM}. The existence of $S(2,9,225)$ is open; $v=225$ is among the exceptions left in~\cite{ABG04}, and we know of no later construction.
+
+We construct graphs with these parameters from a symmetric $2$-$(25,9,3)$ design (a triplane) and a Steiner triple system on $25$ points. The construction is the case $q=d=3$ of the following theorem.
+
+\begin{theorem}\label{thm:main}
+Let $q$ be a prime power and $d\ge2$, and put $a=q^{d-1}$, $b=q^{d-2}$ and $w=q^d-q+1$. If there exist a symmetric $2$-$(w,a,b)$ design and a Steiner $2$-$(w,q,1)$ design, then there is a strongly regular graph with parameters
+\[
+\bigl(w(qa+1),\ qa^2,\ a^2+(q-2)a,\ a^2\bigr).
+\]
+\end{theorem}
+
+These are the parameters of the block graph of a Steiner system $S(2,a,aw)$. Section~\ref{sec:construction} gives the construction and the proof. For $q=2$ the Steiner design is trivial and the theorem gives $\srg(2^{2d}-1,2^{2d-1},2^{2d-2},2^{2d-2})$; for $d=2$ both designs are projective planes of order $q-1$. The members up to $1300$ vertices are $(63,32,16,16)$, $(70,27,12,9)$, $(221,64,24,16)$, $(255,128,64,64)$, $(546,125,40,25)$, $(700,243,90,81)$ and $(1023,512,256,256)$. All but $700$ were already known to exist. Section~\ref{sec:family} lists the members up to two million vertices (Table~\ref{tab:family}).
+
+\begin{theorem}\label{thm:700}
+There are strongly regular graphs $G$ and $G'$ with parameters $(700,243,90,81)$ (explicit data in Section~\ref{sec:700}) such that:
+\begin{enumerate}
+\item[(a)] every clique of size at least $25$ meets each of the $25$ sites in one vertex; $G$ has exactly nine $25$-cliques of this kind and $G'$ has none, so $G$ has clique number $25$, $G'$ has clique number at most $24$, and neither is the block graph of an $S(2,9,225)$;
+\item[(b)] neither complement is the point graph of a partial geometry $\mathrm{pg}(24,18,16)$;
+\item[(c)] $\Aut(G)\cong C_3^2\rtimes C_2$, of order $18$, and $\Aut(G')=1$.
+\end{enumerate}
+Moreover, with the two designs fixed, the construction gives more than $3\cdot10^{192}$ isomorphism classes of $\srg(700,243,90,81)$.
+\end{theorem}
+
+Figure~\ref{fig:construction} shows the construction, drawn from $G$. It belongs to the family begun by Wallis~\cite{Wal71} and Fon-Der-Flaass~\cite{FDF02} and generalized by Muzychuk~\cite{Muz07}: copies of an affine design are attached to the points of a Steiner $2$-design, and two copies on a common block are joined by matching parallel classes. Here one parallel class of each copy is reserved for the edges inside the copy, and a core of independent vertices is attached through a symmetric design. A coclique attached through a symmetric design also appears in Kabanov's construction~\cite{Kab23}, where the rest of the graph is a divisible design graph and $\lambda=\mu$; Gavrilyuk and Kabanov~\cite[Theorem~1.1]{GK24} show that if the vertices outside a Hoffman coclique of a primitive strongly regular graph induce a proper divisible design graph, then $\lambda=\mu$. Our core is a Hoffman coclique (Corollary~\ref{cor:geometry}) and $\lambda\ne\mu$, so for $q\ge3$ the graph induced on the sites is not a proper divisible design graph. Within a natural generalization, configurations without a core reach no open parameter set (Remark~\ref{rem:reach}). The constructions of~\cite{Plu26}, where labeled cells are attached to a core and joined along the blocks of a group divisible design, follow a similar pattern.
+
+\begin{figure}[tp]
+\centering
+\input{figures/fig_construction.tikz}
+\caption{The construction on $700$ vertices, drawn from the graph $G$ of Section~\ref{sec:700}. A site is drawn as three layers $c=0,1,2$ of $3\times3$ grids ($x$ to the right, $y$ up).
+(a) The layers give the edges inside a site: vertices in different layers are adjacent. Each of the other $12$ parallel classes of planes is the label of the site toward one of its $12$ triples; here $x+y+c$, toward $\{0,12,17\}$.
+(b) Which class goes to which triple at site $0$; the colors mark the four starters of the Steiner triple system.
+(c) Vertices of different sites of a triple are adjacent when their labels agree, so $u$ sees one color class of each other site.
+(d) A non-adjacent pair, with one block per ingredient of the proof: the triplane gives $3$ common core points; in their own sites the layers of one vertex meet a label class of the other in $6$; the third site of the triple gives $0$ ($9$ if $u\sim v$); in each of the other $22$ sites two label classes of different directions meet in $3$.
+Partitions, neighbors and counts are computed from the graph.}
+\label{fig:construction}
+\end{figure}
+
+\section{The construction}\label{sec:construction}
+
+\begin{construction}\label{con:main}
+Let $q,d,a,b,w$ be as in Theorem~\ref{thm:main}. Let $(P,\{B_i\}_{i\in I})$ be a symmetric $2$-$(w,a,b)$ design and $\mathcal T$ a Steiner $2$-$(w,q,1)$ design on the index set $I$, $|I|=w$. For $i\in I$ let $V_i=\F_q^d$ (the \emph{site} $i$) and write $u=(u',c(u))$ with $c(u)$ the last coordinate. A \emph{direction} is a nonzero linear form on $\F_q^d$ up to a nonzero scalar; there are $(q^d-1)/(q-1)$ of them, and $c$ is one.
+
+Every $i\in I$ lies in $(w-1)/(q-1)=(q^d-1)/(q-1)-1$ blocks of $\mathcal T$, as many as there are directions other than $c$. For each $i$ choose a bijection from the blocks $T\ni i$ to the directions other than $c$. For each incidence $(i,T)$, let $L_{iT}\colon V_i\to\F_q$ be the chosen form followed by any bijection $\F_q\to\F_q$, so that its fibers are the $q$ level sets of that form. The graph $\Gamma$ has vertex set $P\cup\bigcup_i V_i$, and its edges are:
+\begin{enumerate}
+\item[(E1)] $p\in P$ and $u\in V_i$ are adjacent if $p\in B_i$; the core $P$ is independent;
+\item[(E2)] $u,v\in V_i$ are adjacent if $c(u)\ne c(v)$;
+\item[(E3)] for $i\ne j$, with $T$ the block of $\mathcal T$ containing $i$ and $j$, the vertices $u\in V_i$ and $v\in V_j$ are adjacent if $L_{iT}(u)=L_{jT}(v)$.
+\end{enumerate}
+\end{construction}
+
+The vertex count is $w+wq^d=w(qa+1)$. All choices of bijections are independent; the labeling $L_{iT}$ at $i$ serves all the other sites of $T$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Two level sets of one direction are disjoint. Two level sets of different directions meet in $b=a/q$ vectors. For $v\ne0$ the directions that vanish on $v$ are the $(a-1)/(q-1)$ points of a hyperplane of the dual space.
+
+\emph{Degrees.} A core point lies in $a$ blocks $B_i$ and sees $a\cdot q^d=qa^2$ vertices. A vertex $u\in V_i$ sees $a$ core points and $(q-1)a$ vertices of $V_i$. In each of the $w-1$ other sites it sees one level set, of size $a$. In total it sees $a+(q-1)a+(w-1)a=qa^2$ vertices.
+
+Let $\delta\in\{0,1\}$ indicate adjacency. We show that two distinct vertices always have $a^2+\delta(q-2)a$ common neighbors.
+
+\emph{Two core points.} They lie in $b$ common blocks and have $b\cdot q^d=a^2$ common neighbors; here $\delta=0$.
+
+\emph{A core point $p$ and $u\in V_i$.} Here $\delta=1$ exactly when $p\in B_i$. In $V_i$ the common neighbors are the $(q-1)a$ neighbors of $u$ if $\delta=1$, and none otherwise. In each of the $a-\delta$ other sites $V_j$ with $p\in B_j$, they are the $a$ vertices of one level set. The total is $\delta(q-1)a+(a-\delta)a=a^2+\delta(q-2)a$.
+
+\emph{Two vertices $u\ne v$ of $V_i$.} They share all $a$ core neighbors of $V_i$. In $V_i$ they share the $(q-1-\delta)a$ vectors whose last coordinate differs from both. A block $T\ni i$ contributes common neighbors only if its direction vanishes on $u-v$, and then it contributes $(q-1)a$, a full level set in each other site of $T$. Of the $(a-1)/(q-1)$ directions vanishing on $u-v$, the direction $c$ is one exactly when $\delta=0$. The total is
+\[
+a+(q-1-\delta)a+\Bigl(\frac{a-1}{q-1}-(1-\delta)\Bigr)(q-1)a=a^2+\delta(q-2)a.
+\]
+
+\emph{$u\in V_i$ and $v\in V_j$, $i\ne j$, with $T\ni i,j$.} The core contributes $|B_i\cap B_j|=b$.
+\begin{itemize}
+\item In $V_i$, $v$ sees the level set $H=L_{iT}^{-1}(L_{jT}(v))$. Since the direction of $L_{iT}$ is not $c$, $H$ meets the layer of $u$ in $b$ vectors; the other $a-b=(q-1)b$ vectors of $H$ are neighbors of $u$. The site $V_j$ contributes the same.
+\item Each of the $q-2$ other sites of $T$ contributes $a$ when $L_{iT}(u)=L_{jT}(v)$, that is when $\delta=1$, and nothing otherwise.
+\item Each of the $w-q$ sites $k\notin T$ meets $i$ and $j$ in two different blocks of $\mathcal T$. These blocks carry different directions at $k$, so the two level sets seen in $V_k$ meet in $b$ vectors.
+\end{itemize}
+The total is $(w+q-1)b+\delta(q-2)a=q^d\,q^{d-2}+\delta(q-2)a=a^2+\delta(q-2)a$.
+
+So $A^2=(k-\mu)I+(\lambda-\mu)A+\mu J$ with $k=qa^2$, $\lambda=a^2+(q-2)a$, $\mu=a^2$.
+\end{proof}
+
+\begin{remark}\label{rem:affine}
+The proof uses only the following properties of $\F_q^d$ and its hyperplanes: the level sets form $(q^d-1)/(q-1)$ parallel classes of $q$ blocks of size $a$, two blocks from different classes meet in $b$ points, and two points share a block in $(a-1)/(q-1)$ classes. Any affine resolvable design with these parameters can therefore replace $\F_q^d$, with one class reserved for (E2). Sections~\ref{sec:cliques}--\ref{sec:count} use the linear structure.
+\end{remark}
+
+\section{The graphs on 700 vertices}\label{sec:700}
+
+Take $q=d=3$, so that $a=9$, $b=3$ and $w=25$. The numbers of common neighbors split as follows; ``sites of the pair'' means the one or two sites containing the pair.
+
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+pair & core & sites of the pair & other sites & total\\
+\midrule
+two core points & $0$ & -- & $3\cdot27$ & $81$\\
+core point, vertex & $0$ & $18\delta$ & $9(9-\delta)$ & $81+9\delta$\\
+same site & $9$ & $18-9\delta$ & $18(3+\delta)$ & $81+9\delta$\\
+different sites & $3$ & $6+6$ & $22\cdot3+9\delta$ & $81+9\delta$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{The designs.} The core is $P=\{0,\dots,24\}$ and the triplane is the first matrix $(D_{ip})$ of Spence's catalogue~\cite{Spe} (also in \texttt{construct/site700/triplane.txt}). Its blocks $B_i=\{p:D_{ip}=1\}$ are listed below, with $\mathtt a,\dots,\mathtt o$ standing for $10,\dots,24$; one checks $DD^\top=D^\top D=6I+3J$.
+\begin{center}\small
+\begin{tabular}{rlrlrlrlrl}
+\toprule
+$i$&$B_i$&$i$&$B_i$&$i$&$B_i$&$i$&$B_i$&$i$&$B_i$\\
+\midrule
+0&\texttt{012345678}&5&\texttt{0569ajkno}&10&\texttt{135cegkmo}&15&\texttt{2389dikmn}&20&\texttt{257abfimo}\\
+1&\texttt{0129abcde}&6&\texttt{056dehilm}&11&\texttt{1479dhjmo}&16&\texttt{238aehjlo}&21&\texttt{3679befhk}\\
+2&\texttt{012fghijk}&7&\texttt{078bcjklm}&12&\texttt{147aeikln}&17&\texttt{246begjmn}&22&\texttt{367acdgij}\\
+3&\texttt{0349afglm}&8&\texttt{078defgno}&13&\texttt{1689bgilo}&18&\texttt{246cdfklo}&23&\texttt{4589cefij}\\
+4&\texttt{034bchino}&9&\texttt{135bdfjln}&14&\texttt{168acfhmn}&19&\texttt{2579cghln}&24&\texttt{458abdghk}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Steiner triple system on $I=\{0,\dots,24\}$ consists of the translates modulo $25$ of the starters
+\[
+\{0,1,3\},\quad\{0,4,11\},\quad\{0,5,13\},\quad\{0,6,15\},
+\]
+whose differences $\pm\{1,2,3\},\pm\{4,7,11\},\pm\{5,8,12\},\pm\{6,9,10\}$ cover $\mathbb Z_{25}\setminus\{0\}$ once. The translate of the $h$-th starter ($h=0,1,2,3$) by $t$ has number $25h+t$.
+
+\emph{Labels.} At each site order its $12$ triples by number and give them, in this order, the labels
+\[
+x+jc,\qquad y+jc,\qquad x+y+jc,\qquad x-y+jc\qquad(j=0,1,2,\ j\text{ fastest}),
+\]
+where $u=(x,y,c)$. Each starter thus carries the same pair of coefficients of $x,y$ at its three sites. This defines $G$. The graph $G'$ differs at three incidences (site, triple). At $(0,0)$ and $(0,25)$ the label is negated, and at $(2,2)$ it is increased by $1$. Core point $p$ is vertex $p$, and $(x,y,c)\in V_i$ is vertex $25+27i+9x+3y+c$.
+
+Both graphs have spectrum $243^1\,18^{224}\,(-9)^{475}$. Their complements have parameters $(700,456,293,304)$.
+
+\section{Cliques and independent sets}\label{sec:cliques}
+
+A \emph{transversal} is a set meeting every site in exactly one vertex and avoiding $P$.
+
+\begin{proposition}\label{prop:transversal}
+In every graph of Construction~\ref{con:main} with $q=d=3$ and the designs of Section~\ref{sec:700}, every clique of size at least $25$ is a transversal.
+\end{proposition}
+
+\begin{proof}
+A clique $K$ contains at most one core point, since $P$ is independent, and at most three vertices of a site, since $V_i$ induces $K_{9,9,9}$. Suppose two vertices $u,v\in K$ lie in the same site $V_i$. Then $c(u)\ne c(v)$. A vertex of another site $V_j$ adjacent to both forces the direction of the triple through $i,j$ to vanish on $u-v$. Four directions vanish on $u-v$, and none is $c$, so the other occupied sites lie among the eight partners of $i$ in those four triples. Hence $K$ occupies at most nine sites. Since $8\cdot3+1=25$, it occupies eight or nine.
+
+\emph{Eight sites.} Every site then contributes three vertices and $K$ contains a core point $p$, so all eight indices lie in $J_p=\{i:p\in B_i\}$. At each of them, the four triples whose directions vanish on the difference of two of its vertices cover its seven companions with eight slots, so at least three of these triples lie inside the eight indices. Hence the eight indices contain at least $8\cdot3/3=8$ triples. But the sets $J_p$ contain $2,3,4,5,6$ triples for $3,8,7,6,1$ values of $p$ respectively (\texttt{verify/files.py}).
+
+\emph{Nine sites.} At most one site contributes a single vertex, because $7\cdot3+1+1+1=24$. So every pair of occupied sites contains a site with at least two vertices of $K$. That site has all eight of its partners occupied, so the nine indices are closed under completing triples. No such set exists: for each of the $\binom{25}3-100=2200$ three-sets that are not triples, the closure under completing triples has more than nine elements. No three-set is fixed by a nonzero translation of $\mathbb Z_{25}$, so they form $88$ orbits of length $25$ and $88$ closures suffice; \texttt{verify/files.py} computes all $2200$.
+
+So $K$ has at most one vertex per site, and a core point sees only nine sites. Hence a clique of size at least $25$ has exactly one vertex in each site and no core point.
+\end{proof}
+
+Every bijection of $\F_3$ is affine, and three elements of $\F_3$ sum to $0$ exactly when they are equal or pairwise distinct. A transversal $(u_i)_{i\in I}$ that is a clique, or an independent set, therefore satisfies
+\begin{equation}\label{eq:system}
+\sum_{i\in T}L_{iT}(u_i)=0\qquad(T\in\mathcal T),
+\end{equation}
+a system of $100$ affine equations over $\F_3$ in $75$ unknowns.
+
+\begin{proposition}\label{prop:ranks}
+For $G$ the system \eqref{eq:system} has rank $73$ and $9$ solutions, and all nine are $25$-cliques; they are the images of the zero transversal under the translations $(x,y,c)\mapsto(x+s,y+t,c)$. For $G'$ the system is inconsistent (ranks $75$ and $76$). Neither graph has an independent transversal.
+\end{proposition}
+
+\begin{proof}
+The ranks and the nine solutions are computed exactly over $\F_3$ (\texttt{verify/files.py}). That program reads the sites, the triples and the affine labels off the graph files, independently of the construction. The zero transversal of $G$ is a clique. A translation $(x,y,c)\mapsto(x+s,y+t,c)$ at every site adds the same constant to the three labels of each triple, because each starter uses the same coefficients of $x$ and $y$ at its three sites; so it preserves (E3), fixes (E1) and (E2), and is an automorphism. The nine translates of the zero transversal are therefore distinct transversal cliques, hence all solutions.
+\end{proof}
+
+\begin{corollary}\label{cor:geometry}
+$G$ has clique number $25$ and $G'$ has clique number at most $24$; in particular $G\not\cong G'$. Neither is the block graph of an $S(2,9,225)$, whose $28$ blocks through a point form a $28$-clique. Neither complement is the point graph of a $\mathrm{pg}(24,18,16)$.
+\end{corollary}
+
+\begin{proof}
+The clique statements follow from Propositions~\ref{prop:transversal} and~\ref{prop:ranks}.
+
+For the partial geometry, let $S$ be an independent $25$-set of $G$ or $G'$. The Hoffman bound~\cite{BvM} for the graph is $700\cdot9/(243+9)=25$, so $S$ is a Hoffman coclique, and every vertex outside $S$ has exactly $9$ neighbors in it. (Directly: with $m_v=|N(v)\cap S|$ for the $675$ vertices $v\notin S$, we have $\sum m_v=25\cdot243$ and $\sum m_v^2=25\cdot243+25\cdot24\cdot81$, so the variance vanishes.)
+
+Suppose now that $S\cap P=\emptyset$, and let $z_i=|S\cap V_i|$. Every core point has $9$ neighbors in $S$, so $D^\top z=9\one$, and $z=\one$ because $D$ is invertible. Thus $S$ is an independent transversal, which does not exist.
+
+A $\mathrm{pg}(24,18,16)$~\cite{BvM} with the complement as point graph would have $700\cdot19/25=532$ lines, each an independent $25$-set of the graph. At most $25\cdot19=475$ lines meet $P$, so at least $57$ would be disjoint from $P$. This is impossible.
+\end{proof}
+
+\section{Automorphisms}\label{sec:aut}
+
+\begin{proposition}\label{prop:aut}
+$\Aut(G)\cong C_3^2\rtimes C_2$, with the $C_2$ acting by inversion, and $\Aut(G')=1$.
+\end{proposition}
+
+\begin{proof}
+For each vertex, count its triangles by the number of common neighbors of their three vertices. The core is already separated as a set by the largest such number: every site vertex lies on a triangle of three collinear vectors in different layers of its site, whose three vertices have $9+0+4\cdot2\cdot9=81$ common neighbors, while for the core points the largest number is $45$, $54$ or $63$. The full histograms of the $25$ core points are pairwise distinct (\texttt{verify/histograms.py}, and the verifier of the original package). So every automorphism fixes $P$ pointwise. It then fixes every site, because the sites have different neighborhoods $B_i$ in $P$.
+
+On a site, non-adjacency recovers the partition into layers. Equality of neighborhoods in another site recovers the label partition toward their triple. An automorphism therefore permutes the level sets of $x$, $y$ and $c$, and acts on each coordinate by a permutation of $\F_3$, which is affine. Since it also preserves the level sets of $x+y$ and $x+c$, the three slopes agree. So the automorphism acts on $V_i$ as $u\mapsto s_iu+t_i$. On a triple $T$ the three induced affine permutations of the labels must coincide. Their slopes therefore agree, which forces a common slope $s\in\{\pm1\}$, and their constant terms are equal. Three equal elements of $\F_3$ sum to $0$, so summing the constant terms over $i\in T$ gives the necessary condition $Mt+(1-s)e=0$ on the translation parts, where $Mu+e=0$ is \eqref{eq:system}. This suffices for an upper bound. For $G'$ only $s=1$, $t=0$ remains. For $G$ there are at most $18$ solutions, and all are realized: the common translations of $(x,y)$, and $u\mapsto-u$ on every site, are automorphisms because each starter uses the same coefficients of $x$ and $y$ at its three sites. The group orders $18$ and $1$ are confirmed with bliss~\cite{JK07} (\texttt{verify/files.py}).
+\end{proof}
+
+\section{Counting}\label{sec:count}
+
+\begin{theorem}\label{thm:count}
+With the two designs of Section~\ref{sec:700} fixed, Construction~\ref{con:main} gives more than $3\cdot10^{192}$ pairwise non-isomorphic $\srg(700,243,90,81)$, all with clique number at most $24$.
+\end{theorem}
+
+\begin{proof}
+\emph{Labeled graphs.} At every site the $12$ directions are assigned to the $12$ triples in $12!$ ways. On every triple the three label bijections matter only up to a common permutation of $\F_3$, which gives $6^3/6=36$ choices. These choices give
+\[
+N=(12!)^{25}\,36^{100}
+\]
+distinct graphs on the labeled vertex set. Indeed, equal neighborhoods in another site recover the direction, and the edges recover the matching of level sets along each triple.
+
+\emph{No transversal cliques.} Choose all label bijections independently and uniformly. For a fixed transversal, each equation of \eqref{eq:system} holds with probability $1/3$, independently over the $100$ triples. So the expected number of solutions is $3^{75-100}=3^{-25}$. Hence at least $(1-3^{-25})N$ of the labeled graphs have no solution, and by Proposition~\ref{prop:transversal} they have clique number at most $24$.
+
+\emph{Forgetting the labeling.} Fix one such graph $\Gamma_0$ up to isomorphism, and count the labeled graphs $\Gamma$ of the construction that are isomorphic to it. An isomorphism $\varphi\colon\Gamma\to\Gamma_0$ maps the core, in order, to one of at most $(700)_{25}=700!/675!$ sequences of vertices. These images determine the image of every site, through its neighborhood in the core. On a site, $\varphi$ followed by the inverse of a fixed reference map is a permutation of $\F_3^3$. This permutation preserves the layers and permutes the other $12$ parallel classes of planes. There are at most $12\cdot9\cdot(3!)^3=23328$ such permutations: the class sent to the $x$-class is one of $12$; the class sent to the $y$-class is one of the $9$ classes outside the span of these two; and then one permutation of $\F_3$ per coordinate determines the map. Since $\Gamma$ is recovered from $\Gamma_0$ and $\varphi$ by pulling back the edges, each isomorphism class contains at most $(700)_{25}\cdot23328^{25}$ labeled graphs. The number of classes is therefore at least
+\[
+\frac{(1-3^{-25})\,(12!)^{25}\,36^{100}}{(700)_{25}\,23328^{25}}>10^{192.5}>3\cdot10^{192}.
+\]
+The exact comparison is in \texttt{verify/bounds.py}.
+\end{proof}
+
+\section{The family beyond the table}\label{sec:family}
+
+Theorem~\ref{thm:main} needs a symmetric $2$-$(w,q^{d-1},q^{d-2})$ design and a Steiner $2$-$(w,q,1)$ design, $w=q^d-q+1$.
+\begin{itemize}
+\item For $d=2$ both are projective planes of order $q-1$. The theorem therefore gives a graph for every pair of consecutive prime powers $q-1,q$. The clique-core family of~\cite{Plu26} has the same existence condition but different parameters (for $q=3,4$ it gives $153$ and $736$ vertices, against $70$ and $221$ here).
+\item For $d\ge3$, Mitchell~\cite{Mit79} constructs symmetric $2$-$(q^{d}-q+1,q^{d-1},q^{d-2})$ designs whenever $q>2$ is a prime power and an affine plane of order $q-1$ exists. For $q=2$ these are the complements of the point-hyperplane designs of $\mathrm{PG}(d-1,2)$.
+\item The Steiner designs exist for $q=3,4,5$ and every $d$, since $w$ is congruent to $1$ modulo $6$, $12$ and $20$ respectively~\cite{Han75}.
+\end{itemize}
+Hence there is an infinite family for each $q\in\{3,4,5\}$, and one graph for every pair of consecutive prime powers. Table~\ref{tab:family} lists the members with $q>2$, $q-1$ a prime power, and between $1300$ and $2\cdot10^6$ vertices. All exist except possibly the one at $259065$ vertices, which needs an $S(2,8,505)$; we have not determined whether one is known. The $S(2,9,721)$ exists because $721$ is admissible and not among the exceptions of~\cite{ABG04}.
+
+\emph{Earlier parameter sets.} For $q=2$ the parameters $(2^{2d}-1,2^{2d-1},2^{2d-2},2^{2d-2})$ are those of the complement of the symplectic graph, as in Kabanov's construction~\cite{Kab23}; we have not checked whether the two constructions agree for $q=2$. For $q\ge3$ we compared the members up to $10^9$ vertices with the Wallis construction (all integer solutions of its parameter formulas) and with the series of Muzychuk's table~\cite[Table~1]{Muz07}, which includes those of Fon-Der-Flaass; no member with $q\ge3$ even has the vertex count of one of those series (\texttt{verify/prior.py}). Beyond these families and Brouwer's table we know of no source to check against.
+
+\begin{table}[tp]
+\centering\small
+\caption{Members of the family of Theorem~\ref{thm:main} with $q>2$ and $1300<n<2\cdot10^6$. ``Block graph'' gives the Steiner system whose block graph would have the same parameters; the last two columns give the inputs of Theorem~\ref{thm:main}. Rows marked $^\dagger$ were also built and checked by computer (\texttt{verify/family.py}); \texttt{verify/family\_table.py} checks feasibility of all rows.}
+\label{tab:family}
+\begin{tabular}{rrrrrrlll}
+\toprule
+$n$ & $k$ & $\lambda$ & $\mu$ & $q$ & $d$ & block graph & symmetric design & Steiner design\\
+\midrule
+$3705^\dagger$ & $512$ & $112$ & $64$ & $8$ & $2$ & $S(2,8,456)$ & $\mathrm{PG}(2,7)$ & $\mathrm{PG}(2,7)$\\
+$3965$ & $1024$ & $288$ & $256$ & $4$ & $3$ & $S(2,16,976)$ & $(61,16,4)$~\cite{Mit79} & $S(2,4,61)$\\
+$5986^\dagger$ & $729$ & $144$ & $81$ & $9$ & $2$ & $S(2,9,657)$ & $\mathrm{PG}(2,8)$ & $\mathrm{PG}(2,8)$\\
+$6478$ & $2187$ & $756$ & $729$ & $3$ & $4$ & $S(2,27,2133)$ & $(79,27,9)$~\cite{Mit79} & $S(2,3,79)$\\
+$15246$ & $3125$ & $700$ & $625$ & $5$ & $3$ & $S(2,25,3025)$ & $(121,25,5)$~\cite{Mit79} & $S(2,5,121)$\\
+$58804$ & $19683$ & $6642$ & $6561$ & $3$ & $5$ & $S(2,81,19521)$ & $(241,81,27)$~\cite{Mit79} & $S(2,3,241)$\\
+$65021$ & $16384$ & $4224$ & $4096$ & $4$ & $4$ & $S(2,64,16192)$ & $(253,64,16)$~\cite{Mit79} & $S(2,4,253)$\\
+$79170$ & $4913$ & $544$ & $289$ & $17$ & $2$ & $S(2,17,4641)$ & $\mathrm{PG}(2,16)$ & $\mathrm{PG}(2,16)$\\
+$259065$ & $32768$ & $4480$ & $4096$ & $8$ & $3$ & $S(2,64,32320)$ & $(505,64,8)$~\cite{Mit79} & $S(2,8,505)$?\\
+$388746$ & $78125$ & $16000$ & $15625$ & $5$ & $4$ & $S(2,125,77625)$ & $(621,125,25)$~\cite{Mit79} & $S(2,5,621)$\\
+$526330$ & $59049$ & $7128$ & $6561$ & $9$ & $3$ & $S(2,81,58401)$ & $(721,81,9)$~\cite{Mit79} & $S(2,9,721)$~\cite{ABG04}\\
+$530710$ & $177147$ & $59292$ & $59049$ & $3$ & $6$ & $S(2,243,176661)$ & $(727,243,81)$~\cite{Mit79} & $S(2,3,727)$\\
+$1017825$ & $32768$ & $1984$ & $1024$ & $32$ & $2$ & $S(2,32,31776)$ & $\mathrm{PG}(2,31)$ & $\mathrm{PG}(2,31)$\\
+$1046525$ & $262144$ & $66048$ & $65536$ & $4$ & $5$ & $S(2,256,261376)$ & $(1021,256,64)$~\cite{Mit79} & $S(2,4,1021)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[Reach within the table]\label{rem:reach}
+The pair counts in the proof of Theorem~\ref{thm:main} can be written down in a more general setting. Sites are $V_i=\F_q^d$ ($i\in I$, $|I|=w$, $a=q^{d-1}$), joined along a Steiner $2$-$(w,s,1)$ design, each site lying in $r=(w-1)/(s-1)$ blocks. The $r$ directions used at a site form a projective two-intersection set $S$ in the dual space: a hyperplane $v^\perp$ ($v\ne0$) contains $\sigma_1$ points of $S$ if $v\in X$ and $\sigma_0$ otherwise, where $X$ is the dual set (closed under scalars), and vectors of a site are adjacent when their difference lies in $X$. Then $\mathrm{Cay}(\F_q^d,X)$ is an $\srg(q^d,\xi,\lambda_X,\mu_X)$, and by the duality of two-intersection sets $X$ meets $f^\perp$ in the same number $(q-1)\tau$ of vectors for every $f\in S$~\cite{CK86}; we put $m_1=\xi/(q-1)$. The core has $h$ vertices and induces an $\srg(h,k_P,\lambda_P,\mu_P)$, possibly empty or complete. Each site is joined to $\kappa$ core points and two sites share $\theta$. Each core point lies in $\rho$ sites, two core points share $\zeta_1$ or $\zeta_0$ sites as they are adjacent or not, and a core point has $e_1$ or $e_0$ core neighbors in a block $B_i$ as it lies in it or not. Strong regularity with parameters $(n,k,\lambda,\mu)$ requires
+\begin{align*}
+\text{one site:}\quad&\kappa+\lambda_X+(s-1)a\sigma_1=\lambda,\qquad \kappa+\mu_X+(s-1)a\sigma_0=\mu,\\
+\text{two sites:}\quad&\theta+2(q-1)\tau+(s-2)a+(w-s)a/q=\lambda,\\&\theta+2(m_1-\tau)+(w-s)a/q=\mu,\\
+\text{core and site:}\quad&e_1+\xi+a(\rho-1)=\lambda,\qquad e_0+a\rho=\mu,\\
+\text{two core points:}\quad&\lambda_P+q^d\zeta_1=\lambda,\qquad \mu_P+q^d\zeta_0=\mu,
+\end{align*}
+together with $k=\kappa+\xi+r(s-1)a=k_P+\rho q^d$, $n=h+wq^d$, $w\kappa=h\rho$, $\kappa(\rho-1)=(w-1)\theta$ and $\rho(\kappa-1)=k_P\zeta_1+(h-1-k_P)\zeta_0$. The program \texttt{verify/reach.py} enumerates the feasible two-intersection parameters $(r,\sigma_1,\sigma_0)$ and solves these equations for every open parameter set of the table (both orientations). On the open parameter sets the only solution is the configuration of Section~\ref{sec:700} at $700$; on the known members listed in the introduction, used as controls, it recovers exactly the configurations of Theorem~\ref{thm:main}. In particular, no configuration without a core ($h=0$) solves the equations on an open parameter set. These are necessary conditions only.
+\end{remark}
+
+\begin{remark}[Variations at $700$]
+Any triplane on $25$ points and any Steiner triple system on $25$ points can be combined, and Remark~\ref{rem:affine} allows other affine resolvable $2$-$(27,9,4)$ designs at the sites. The counts of Section~\ref{sec:count} are for one fixed pair of designs.
+\end{remark}
+
+\section*{Verification}
+
+The repository \url{https://github.com/dylan-plummer/srg700} contains the graphs, the original construction package and independent checks. The script \texttt{verify\_all.sh} runs the following:
+\begin{itemize}
+\item the original verifier, \texttt{construct/site700/verify.py}, which uses only the standard library;
+\item \texttt{verify/files.py}, which checks the four graph files and their complements, computes automorphism groups with bliss~\cite{JK07}, and reads the core, sites, triplane, triples and affine labels off the graphs to recompute Proposition~\ref{prop:ranks} and the combinatorics of Proposition~\ref{prop:transversal};
+\item \texttt{verify/family.py}, an independent builder for Theorem~\ref{thm:main} with all choices randomized, run on every member up to $1023$ vertices and, with \texttt{FULL=1}, at $3705$ and $5986$, where it also compares random members of order $700$ up to isomorphism;
+\item \texttt{verify/histograms.py}, for the triangle histograms of Proposition~\ref{prop:aut};
+\item \texttt{verify/bounds.py}, for the exact arithmetic of Theorem~\ref{thm:count};
+\item \texttt{verify/family\_table.py} and \texttt{verify/prior.py}, for Table~\ref{tab:family} and the comparison of Section~\ref{sec:family};
+\item \texttt{verify/reach.py}, for Remark~\ref{rem:reach}.
+\end{itemize}
+
+\section*{Use of AI}
+The construction, including the general form of Theorem~\ref{thm:main}, and the original proofs were found by GPT~6.3 Astra (OpenAI). Claude Opus~5.5 (Anthropic) carried out the independent audit, the screen of Remark~\ref{rem:reach}, Section~\ref{sec:family} with its literature check, and Table~\ref{tab:family}, wrote the programs in \texttt{verify/} and the figure, and drafted this text. The author has verified every proof and every computational claim.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ABG04} R.~J.~R. Abel, I.~Bluskov and M.~Greig, Balanced incomplete block designs with block size $9$: Part III, \emph{Australas. J. Combin.} \textbf{30} (2004), 57--73.
+\bibitem{BrT} A.~E. Brouwer, Parameters of strongly regular graphs, \url{https://aeb.win.tue.nl/graphs/srg/srgtab.html}, table for $651$--$700$ vertices, accessed 18 December 2026.
+\bibitem{BvM} A.~E. Brouwer and H.~Van Maldeghem, \emph{Strongly Regular Graphs}, Encyclopedia of Mathematics and its Applications \textbf{182}, Cambridge University Press, 2022; doi:10.1017/9781009057226.
+\bibitem{CK86} R.~Calderbank and W.~M. Kantor, The geometry of two-weight codes, \emph{Bull. London Math. Soc.} \textbf{18} (1986), 97--122.
+\bibitem{FDF02} D.~G. Fon-Der-Flaass, New prolific constructions of strongly regular graphs, \emph{Adv. Geom.} \textbf{2} (2002), 301--306.
+\bibitem{GK24} A.~L. Gavrilyuk and V.~V. Kabanov, Strongly regular graphs decomposable into a divisible design graph and a Hoffman coclique, \emph{Des. Codes Cryptogr.} \textbf{92} (2024), 1379--1391; doi:10.1007/s10623-023-01348-9.
+\bibitem{Han75} H.~Hanani, Balanced incomplete block designs and related designs, \emph{Discrete Math.} \textbf{11} (1975), 255--369.
+\bibitem{JK07} T.~Junttila and P.~Kaski, Engineering an efficient canonical labeling tool for large and sparse graphs, in: \emph{Proceedings of the Ninth Workshop on Algorithm Engineering and Experiments (ALENEX)}, SIAM, 2007, 135--149.
+\bibitem{Kab23} V.~V. Kabanov, A new construction of strongly regular graphs with parameters of the complement symplectic graph, \emph{Electron. J. Combin.} \textbf{30}(1) (2023), P1.25.
+\bibitem{Mit79} C.~J. Mitchell, An infinite family of symmetric designs, \emph{Discrete Math.} \textbf{26} (1979), 247--250; doi:10.1016/0012-365X(79)90031-1.
+\bibitem{Muz07} M.~Muzychuk, A generalization of Wallis--Fon-Der-Flaass construction of strongly regular graphs, \emph{J. Algebraic Combin.} \textbf{25} (2007), 169--187; doi:10.1007/s10801-006-0030-7.
+\bibitem{Plu26} D.~Plummer, Strongly regular graphs with parameters $(153,56,19,21)$, $(351,110,37,33)$, $(736,195,50,52)$ and $(1225,264,63,55)$ from labeled packets, preprint, 2026; doi:10.5281/zenodo.25362297.
+\bibitem{Spe} E.~Spence, Symmetric designs with parameters $(25,9,3)$, data file, \url{https://www.maths.gla.ac.uk/~es/symmdes/25-9-3}.
+\bibitem{Wal71} W.~D. Wallis, Construction of strongly regular graphs using affine designs, \emph{Bull. Austral. Math. Soc.} \textbf{4} (1971), 41--49; corrigenda \textbf{5} (1971), 431.
+\end{thebibliography}
+
+\end{document}

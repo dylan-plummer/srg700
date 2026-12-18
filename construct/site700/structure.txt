@@ -1,0 +1,4 @@
+srg700_243_90_81.g6 vertex color class sizes Counter({1: 25, 9: 25, 18: 25})
+Aut order 18
+srg700_243_90_81_twist.g6 vertex color class sizes Counter({1: 602, 2: 47, 4: 1})
+Aut order 1

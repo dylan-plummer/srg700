@@ -1,0 +1,19 @@
+n=70       k=27      lam=12     mu=9      q=3  d=2 w=7     S(2,3,21)  mult 20/49  sym:plane steiner:plane table:+ checked:random
+n=221      k=64      lam=24     mu=16     q=4  d=2 w=13    S(2,4,52)  mult 51/169  sym:plane steiner:plane table:+ checked:random
+n=546      k=125     lam=40     mu=25     q=5  d=2 w=21    S(2,5,105)  mult 104/441  sym:plane steiner:plane table:+ checked:random
+n=700      k=243     lam=90     mu=81     q=3  d=3 w=25    S(2,9,225)  mult 224/475  sym:BJL steiner:Hanani table:? (this note) checked:files
+n=3705     k=512     lam=112    mu=64     q=8  d=2 w=57    S(2,8,456)  mult 455/3249  sym:plane steiner:plane table:beyond checked:random
+n=3965     k=1024    lam=288    mu=256    q=4  d=3 w=61    S(2,16,976)  mult 975/2989  sym:BJL steiner:Hanani table:beyond checked:
+n=5986     k=729     lam=144    mu=81     q=9  d=2 w=73    S(2,9,657)  mult 656/5329  sym:plane steiner:plane table:beyond checked:random
+n=6478     k=2187    lam=756    mu=729    q=3  d=4 w=79    S(2,27,2133)  mult 2132/4345  sym:BJL steiner:Hanani table:beyond checked:
+n=15246    k=3125    lam=700    mu=625    q=5  d=3 w=121   S(2,25,3025)  mult 3024/12221  sym:BJL steiner:Hanani table:beyond checked:
+n=58804    k=19683   lam=6642   mu=6561   q=3  d=5 w=241   S(2,81,19521)  mult 19520/39283  sym:BJL steiner:Hanani table:beyond checked:
+n=65021    k=16384   lam=4224   mu=4096   q=4  d=4 w=253   S(2,64,16192)  mult 16191/48829  sym:BJL steiner:Hanani table:beyond checked:
+n=79170    k=4913    lam=544    mu=289    q=17 d=2 w=273   S(2,17,4641)  mult 4640/74529  sym:plane steiner:plane table:beyond checked:
+n=259065   k=32768   lam=4480   mu=4096   q=8  d=3 w=505   S(2,64,32320)  mult 32319/226745  sym:BJL steiner:open table:beyond checked:
+n=388746   k=78125   lam=16000  mu=15625  q=5  d=4 w=621   S(2,125,77625)  mult 77624/311121  sym:BJL steiner:Hanani table:beyond checked:
+n=526330   k=59049   lam=7128   mu=6561   q=9  d=3 w=721   S(2,81,58401)  mult 58400/467929  sym:BJL steiner:ABG04 table:beyond checked:
+n=530710   k=177147  lam=59292  mu=59049  q=3  d=6 w=727   S(2,243,176661)  mult 176660/354049  sym:BJL steiner:Hanani table:beyond checked:
+n=1017825  k=32768   lam=1984   mu=1024   q=32 d=2 w=993   S(2,32,31776)  mult 31775/986049  sym:plane steiner:plane table:beyond checked:
+n=1046525  k=262144  lam=66048  mu=65536  q=4  d=5 w=1021  S(2,256,261376)  mult 261375/785149  sym:BJL steiner:Hanani table:beyond checked:
+FAMILY TABLE PASS

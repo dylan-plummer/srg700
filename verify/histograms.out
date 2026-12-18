@@ -1,0 +1,7 @@
+srg700_243_90_81.g6: each core histogram unique: True; vertex classes by histogram (size: count) {1: 25, 9: 25, 18: 25}
+   smallest t on a triangle: core [9, 18], sites [9, 18];  largest t: core [45, 54, 63], sites [81]
+   smallest t separates core from sites: False
+srg700_243_90_81_twist.g6: each core histogram unique: True; vertex classes by histogram (size: count) {1: 600, 2: 48, 4: 1}
+   smallest t on a triangle: core [9, 18], sites [9, 18];  largest t: core [45, 54, 63], sites [81]
+   smallest t separates core from sites: False
+HISTOGRAMS PASS

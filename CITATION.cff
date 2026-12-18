@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use these data or code, please cite them as below."
+title: "Strongly regular graphs with parameters (700,243,90,81) from a triplane and a Steiner triple system"
+authors:
+  - family-names: Plummer
+    given-names: Dylan
+    orcid: "https://orcid.org/0000-0002-8901-5369"
+date-released: 2026-12-18
+license: CC-BY-4.0
+repository-code: "https://github.com/dylan-plummer/srg700"
