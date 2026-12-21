@@ -1,0 +1,12 @@
+PASS triplane, point 17, color class counts [3, 6, 13, 32, 48, 50]
+PASS STS(25), Fano ranks 14, external basis rank 75, connected
+PASS closure from the single sites [4, 10, 18, 25] and 25 projective frames
+Movable forms by site [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 3, 4, 5, 4, 4, 4, 5, 5, 8, 8, 8, 8]
+Number of asymmetric classes in indexed family 1328993532865255051972357935251380645530249245639719922738650067939555063692889195282475304904315555423153213964068132289893713654927158010163984938357335488106394599110041687313256829046777772150820450129631043996376506691113857979648883673548359626357071797170266083146281313762642323879049168594230038989465416666833923793223680000000000000000000000000000000000
+PASS more than 2^1206 classes even after the partial geometry bound
+PASS (700, 243, 90, 81) 85050 edges, 244650 pairs
+PASS (700, 456, 293, 304) 159600 edges, 244650 pairs
+Old-core candidates from local codegrees 0
+PASS every edge reconstructed from source and nominal coordinates
+External label sum ranks 75 76
+PASS no independent transversal, complement is not pg(24,18,16)

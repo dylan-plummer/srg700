@@ -1,0 +1,62 @@
+== A. the witness graph
+PASS witness and complement are srg
+PASS the two files are complements
+PASS direct graph from labels.txt is srg (Theorem 1.1)
+PASS witness = rematching of the direct graph by matching.txt
+PASS group 0: bijection, orientation pi(1)<pi(2), every destination site mixed
+PASS group 1: bijection, orientation pi(1)<pi(2), every destination site mixed
+PASS group 2: bijection, orientation pi(1)<pi(2), every destination site mixed
+PASS triplane: block i is block rho(i) of the Section 3 triplane, rho as in Section 9
+-- read off the graph
+PASS P independent, 9 core neighbors
+PASS sites = classes of equal core neighborhoods (25 x 27)
+PASS control: in G of Section 3 every site has 3 neighborhoods in every other site
+PASS witness: every Fano site has >= 6 neighborhoods in every single site (min 6, max 9)
+PASS related sites: 3 for each single site, >= 6 for each Fano site
+PASS lines: in each Fano site, equal neighborhoods in its group = the 9 lines (fixed y, c)
+PASS source sites: "equal or disjoint neighborhoods in site 21" = 7 classes of 27 = matching.txt
+PASS control: in G of Section 3 the 25 core points pass the codegree test (25 vertices pass)
+PASS witness: no vertex passes the codegree test (Remark 9.4)
+PASS largest clique through core point 17 has 13 vertices (< 28)
+PASS |Aut| = 1 (bliss)
+PASS clique number 17 (Example 9.3)
+== B. the indexed family
+PASS forms.txt: 100 triples form an STS(25)
+PASS Fano subsystem on sites 0..6
+PASS Fano subsystem on sites 7..13
+PASS Fano subsystem on sites 14..20
+PASS tags F = internal triples (21)
+PASS each site: c and its 12 forms are the 13 directions; at Fano sites internal forms have x-coeff 0, external ones not
+PASS labels.txt = Appendix A with the choices of Example 9.3 (constant 1 at site 12 of {3,12,14})
+PASS flags: 75 dashes, 83 positions a or b ({'-': 75, 'a': 76, 'b': 7})
+PASS dashed comparisons: 75 equations of rank 75
+PASS dashed comparisons connect all 25 sites
+PASS every site has 4 pinned directions, any 3 independent
+   movable forms (positions a) by site: [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 3, 4, 5, 4, 4, 4, 5, 5, 8, 8, 8, 8]
+PASS closure from the single sites: [4, 10, 18, 25]
+PASS 30 labeled Fano planes
+PASS internal translations: 14 equations of rank 14 in every group, for all 30 planes
+PASS colored triplane incidence graph is rigid (bliss)
+PASS color refinement: [3, 6, 13, 32, 48, 50]
+PASS core point 17 lies in 5 sites of the first Fano group [0, 1, 3, 4, 5], which contain a non-collinear triple
+PASS witness: 79 external label-sum equations, ranks 75 and 76 (no independent transversal)
+PASS inclusion-exclusion = brute force for 2 sites of 2 lines
+PASS inclusion-exclusion = brute force for 2 sites of 3 lines
+PASS inclusion-exclusion = brute force for 3 sites of 2 lines
+PASS inclusion-exclusion = brute force for 2 sites of 4 lines
+PASS inclusion-exclusion = brute force for 4 sites of 2 lines
+PASS inclusion-exclusion = brute force for 3 sites of 3 lines
+PASS M even
+   M = 991304155649890297188375010538279226382085599894580442847926791932991920039526400000000
+   N = 2^1206.270
+PASS 2^1206 < 80N/81 < N < 2^1207
+   for comparison, Theorem 6.1: 2^639.5
+== C. random members (3) and controls
+PASS member 0: srg, no codegree passers, |Aut| = 1
+PASS member 1: srg, no codegree passers, |Aut| = 1
+PASS member 2: srg, no codegree passers, |Aut| = 1
+PASS the 3 members are pairwise non-isomorphic
+PASS control: inverting the lines of one group (pi -> pi o iota) gives an isomorphic graph
+PASS control: negating all constants (with nu o pi o iota) gives an isomorphic graph
+PASS Theorem 8.1: arbitrary bijections (identity, and random ones with a pure site) give srg
+REMATCH PASS

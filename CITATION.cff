@@ -5,8 +5,8 @@ authors:
   - family-names: Plummer
     given-names: Dylan
     orcid: "https://orcid.org/0000-0002-8901-5369"
-version: "1.0"
-doi: 10.5281/zenodo.25391694
-date-released: 2026-12-18
+version: "2.0"
+doi: 10.5281/zenodo.25504003
+date-released: 2026-12-21
 license: CC-BY-4.0
 repository-code: "https://github.com/dylan-plummer/srg700"

@@ -1,0 +1,296 @@
+\documentclass[11pt]{article}
+\usepackage[margin=20mm,a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{154C5B}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={Rematching affine lines in strongly regular graphs on 700 vertices}}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathcal T}
+\newcommand{\A}{\mathcal A}
+\setlength\parindent{0pt}
+\setlength\parskip{4pt}
+\pagestyle{plain}
+\begin{document}
+{\LARGE\bfseries\color{ink} Rematching affine lines on 700 vertices}\par
+{\small Construction and verification note\hfill December 2026}
+
+\textbf{Result.} There are more than $2^{1206}$ pairwise nonisomorphic
+asymmetric strongly regular graphs with parameters $(700,243,90,81)$
+outside the entire direct construction of [P], including its affine
+resolvable design variant. The same lower bound holds if we require that
+the graphs are not block graphs of $S(2,9,225)$ and their complements are
+not point graphs of $\mathrm{pg}(24,18,16)$. Existence for these parameters
+was already proved in [P]. Sections 1 and 2 also give an infinite extension.
+
+\sect{1. Separate the averages from the other coordinates}
+Recall the direct construction [P]. Let $q>2$ be a prime power, $d\ge3$,
+$a=q^{d-1}$, $b=a/q$, $w=qa-q+1$. Use an independent set $P$ of size $w$
+and a symmetric $2$-$(w,a,b)$ design with blocks $B_i$ on $P$. Attach a
+site $V_i=\F_q^d$ to each block, joining the site completely to the points
+of $B_i$. Within a site join vertices with different last coordinates $c$.
+Take a Steiner $2$-$(w,q,1)$ design on the site indices. Assign its blocks
+through each $i$ bijectively to all linear directions except $c$.
+For each incident pair of a site and a block, label the parallel hyperplanes
+of the assigned direction bijectively by $\F_q$. Between sites of a block
+join vertices with matching labels.
+
+The parameters are
+\[
+ n=w(qa+1),\qquad k=qa^2,\qquad
+ \lambda=a^2+(q-2)a,\qquad \mu=a^2 .
+\]
+For reference, each site vertex sees $a+(q-1)a+(w-1)a$ neighbors.
+Two core points have $bqa$ common neighbors. For a core point and
+a site vertex the count is $(a-\delta)a+\delta(q-1)a$, with adjacency
+indicator $\delta$. At one site two distinct vertices have
+$a+(q-1-\delta)a+[(a-1)/(q-1)-(1-\delta)](q-1)a$ common neighbors.
+Across sites the count is $b+2(a-b)+(q-2)a\delta+(w-q)b$, since two
+different directions intersect in $b$ points at any fixed levels.
+
+Suppose some disjoint subsets of $a-q+1$ sites each carry a Steiner
+subdesign. Within each such subset, reserve the lines parallel to the first
+coordinate. Assign all internal blocks to directions vanishing on this
+coordinate, still excluding $c$. The numbers agree at $(a-q)/(q-1)$.
+The remaining directions are bijective on every reserved line.
+
+\textbf{Rematching rule.} In each subset permute the $(a-q+1)a$ lines
+arbitrarily. Keep the edges internal to the subset and its links to $P$.
+For all other edges use the images of the endpoints under the line
+permutations, retaining the first coordinate on each line.
+
+Indeed use an orthogonal map acting identically on line constants, and
+permuting their zero-sum spaces by the chosen maps. Extend by the identity
+elsewhere. Internal blocks and core links are constant on lines. Every
+external link sees exactly one neighbor on each line, so its constant
+part is unchanged. Between two subsets every line-to-line block is a
+permutation matrix, with constant part $J_q/q$ and no mixed terms.
+Thus the rule is orthogonal conjugation fixing $\one$ and preserves the
+strongly regular identity.
+
+\newpage
+\sect{2. The core is determined by the graph}
+This argument uses only the parameters, the symmetric design attachment
+to $P$ and the complete multipartite graphs within sites.
+
+\textbf{Recognition lemma.} The core $P$ is the unique independent
+$w$-set $C$ for which the independent $w$-sets $C'$ satisfying
+$|C\cap C'|=w-a$ cover all vertices outside $C$.
+
+For $P$, take $(P\setminus B_i)\cup L$ for each site and each of its
+layers $L$ of size $a$. For the converse, an independent $w$-set meets the
+Hoffman bound since the least restricted eigenvalue is $-a$. Each
+outside vertex has exactly $a$ neighbors in the set. Equivalently,
+the mean and mean square of its outside neighborhood counts are $a$
+and $a^2$ by the degree and common-neighbor equations.
+
+Let $D$ have rows $\one_{B_i}$, let $p=\one_{C\cap P}$ on $P$, put
+$\ell=|C\cap P|$ and $z_i=|C\cap V_i|$. Then
+\[
+ D^\top z=a(\one-p),\qquad DD^\top=(a-b)I+bJ,\qquad
+ z_i=1+\frac{\ell}{q-1}-\frac{q}{q-1}|C\cap B_i|.
+\]
+If $\ell=0$, every $z_i=1$. Otherwise, for $C\ne P$, both occupied sites
+and blocks meeting $C$ exist. Independence makes $z_i=0$ whenever $B_i$
+meets $C$. Thus all positive site counts equal $qh$ and all positive block
+intersections equal $(q-1)h$, for some positive integer $h$ (use coprimality).
+In particular
+\[
+ \ell=(q-1)(qh-1),\qquad
+ |\{i:z_i>0\}|=a/h-q+1,\qquad h\mid a,\qquad h\le b .
+\]
+
+Consider two sets other than $P$ with different intersections with $P$.
+If one is disjoint from $P$, their overlap is at most $a-q+1$.
+For positive $h<h'$ we have $h/h'\le1/2$ since $a$ is a prime power.
+The overlap is at most
+\[
+ (q-1)(qh-1)+qh(a/h'-q+1)=qa\,h/h'-q+1<w-a .
+\]
+For equal $h$, let $r$ be the number of points of the first core
+intersection missing from the second. The vectors $Dp,Dp'$ differ
+since $D$ is invertible. Their supports have equal size. Some block
+therefore meets the first intersection in $(q-1)h$ points and misses the
+second, giving $r\ge(q-1)h$. The number of occupied sites lost from
+the first set to the second is
+\[
+ \frac{\|D(p-p')\|^2}{2((q-1)h)^2}
+ =\frac{(a-b)r}{((q-1)h)^2}.
+\]
+At least $r+ar/((q-1)h)>a$ vertices are lost in total.
+
+Consequently, to cover $P\setminus C$, one of the sets $C'$ must be
+$P$ itself. Then $\ell=w-a$, so $C$ occupies just one site, and all
+other possible $C'$ have the same core intersection and occupy that
+same site. They cannot cover the other sites. This proves uniqueness.
+The distinct neighborhoods on $P$ now identify the sites.
+
+\newpage
+\sect{3. Leaving the direct construction}
+In every direct construction a site has just $q$ distinct neighborhoods
+in any other site. A rematched site containing lines from two source
+sites in its subset has at least $2q$ neighborhoods in any untouched
+external site. The directions at the external site differ, since the
+block on two source sites is internal. Each line displays all $q$ labels.
+By Section 2 the distinction is intrinsic.
+
+For $q=3$ and every $d\ge3$ the symmetric designs exist by Mitchell [M].
+The orders $w=3^d-2$ and $a-2=3^{d-1}-2$ are $1$ modulo 6, and
+$w\ge 2(a-2)+1$. The Doyen--Wilson theorem [DW] gives a Steiner
+triple system with the required subsystem. One mixed site in one
+subsystem therefore suffices to go beyond [P] for every such $d$.
+
+\textbf{The indexed family at $q=d=3$.} Use the triplane in
+\texttt{triplane.txt} and the triples in \texttt{forms.txt}. Three disjoint
+Fano planes occupy the consecutive groups of seven sites starting at
+$0,7,14$. Call the remaining sites $21,22,23,24$ single sites. Each
+Fano group has 63 lines of three vertices each, indexed by $(i,y,c)$
+in lexicographic order for coordinates $(x,y,c)$. The 21 internal
+triples have tag F and the other 79 have tag E. Each row records the
+three sites and three coefficient vectors in that order. The labels
+are their dot products plus constants over $\F_3$.
+
+In every Fano group require that each destination site receive lines
+from at least two source sites. The single sites are now identifiable.
+For two sites record a relation if each has exactly three distinct
+neighborhoods on the other. A single site has three related sites
+and a Fano site has at least six. Color the triplane incidence graph by
+points, Fano sites and single sites. Refinement by current color and
+multiset of neighbor colors gives $3,6,13,32,48,50$ colors. Hence any
+isomorphism between family members fixes all points and all sites by name.
+
+\textbf{Internal data.} In each Fano group the 63 lines are recovered
+within sites by equality of neighborhoods in that group. Indeed, the
+three internal directions and $c$ distinguish all $(y,c)$. Two other
+sites give equal partitions of a site exactly when all three form an
+internal triple. Thus the labeled Fano planes are recovered. Allow each
+of the 30 labeled Fano planes independently by transporting the internal
+data along the lexicographically first permutation giving that plane.
+All internal constants are zero.
+
+On the nine lines at each site an isomorphism preserves all four
+directions individually. It is therefore a translation times a common
+scalar at that site. To see this, two independent coordinates transform
+by permutations of $\F_3$, necessarily affine, and their sum forces the
+slopes equal. The scalar is common across the Fano plane because label
+agreement is preserved. The translations must give equal shifts of
+the three labels on every triple. These 14 homogeneous equations on
+14 coordinates have rank 14 in each group. Hence the only possible
+maps of the lines are identity and simultaneous inversion $(y,c)\mapsto
+(-y,-c)$ in each group. The proof checker verifies the ranks.
+
+\newpage
+\sect{4. The external data are rigid}
+Retain the edges between different groups, considering each single site
+as a group, and also keep the layers within each single site. Read the
+vertices of each Fano group in their \emph{source} coordinates. The graph
+just described is independent of the line permutations.
+
+Two vertices of one group belonged to the same source site precisely
+when their neighborhoods in site 21 are equal or disjoint. For different
+sources the directions there differ and the neighborhoods intersect in
+three points. Thus the source sites are intrinsic. We recover external
+triples from equality of the partitions they induce, just as for internal
+triples. Starting from the four named single sites, repeatedly adjoining
+the third site on any known pair in a triple meeting a single site gives
+$4,10,18,25$ named sites. Hence all sources are fixed.
+
+\textbf{Labels.} For each external triple use its first listed form as
+reference, with constant zero. The last two characters on the row
+describe the two remaining forms. A dash fixes the form and sets its
+constant to zero. On positions marked \texttt{a} permute the listed forms
+arbitrarily among all those marked \texttt{a} at that site. Positions
+marked \texttt{a} or \texttt{b} then allow independent signs on the forms.
+On these 83 positions use any nonzero vector of constants modulo overall
+sign, represented by taking its last nonzero entry to be $+1$.
+
+At each source, among the directions fixed up to sign (including $c$
+at single sites) are four such that every three are independent.
+Preservation of the first three partitions gives three affine permutations
+in these coordinates. The fourth has all three coefficients nonzero,
+so the slopes agree. Thus a source map is $u\mapsto s_i u+t_i$.
+In particular it fixes all directions, so the permutations of the
+\texttt{a} positions must coincide between isomorphic graphs.
+
+The 75 dashed comparisons join all 25 sites in a connected graph. Thus
+all $s_i$ agree, and equality of label shifts gives a homogeneous system
+of rank 75 on the 75 translation coordinates. Hence all $t_i=0$. Comparing
+with the unchanged reference on every triple now forces the signs of
+all marked forms to agree between the two graphs. The two constant vectors
+must be related by the common scalar. Their normalization forces that
+scalar to be $+1$. This proves that the source map is the identity.
+
+\textbf{Counting.} An isomorphism can only precompose the three
+destination-to-source line bijections by the inversions of Section 3.
+Require the images of lines 1 and 2 (zero-based) to be in increasing
+order in each group. Inversion exchanges these lines. This removes all
+remaining ambiguity. Every resulting graph is asymmetric.
+By inclusion-exclusion the number of allowable matchings per group is
+\[
+ M=\frac12\sum_{r=0}^7(-1)^r\binom7r\frac{7!}{(7-r)!}
+ (9!)^r(63-9r)! .
+\]
+Indeed a forbidden site takes all its lines from a single source site.
+If $f_i$ counts the positions marked \texttt{a} at site $i$, the number is
+\[
+ N=(30M)^3\,\Big(\prod_i f_i!\Big)\,2^{83}\frac{3^{83}-1}{2}
+ > 2^{1206}.
+\]
+All combinatorial data, ranks and the integer inequality are checked by
+\texttt{verify.py}, independently of the constructor.
+
+\newpage
+\sect{5. Two geometric obstructions}
+\textbf{Steiner systems.} In a block graph of $S(2,9,225)$ every vertex
+lies in a clique of size 28, using the blocks through a point. Core
+point 17 sees five sites of the first Fano plane. A 28-clique through
+it would use three vertices from each of its nine neighboring sites,
+one per layer. Among five sites of a Fano plane choose three noncollinear
+ones. At the first, its three vertices must have a common label toward
+each of the other two. These two directions are independent on $(y,c)$,
+forcing the three vertices into one layer. This is impossible.
+
+\textbf{Partial geometries.} A $\mathrm{pg}(24,18,16)$ with the complement
+as point graph would have $700\cdot19/25=532$ lines, each an independent
+25-set of the graph. At most $25\cdot19=475$ meet $P$. We give a test
+excluding all independent 25-sets disjoint from $P$.
+
+Any such set $X$ is a transversal in destination coordinates by Section 2.
+It is also a transversal in source coordinates. To see this write $s_i$
+for its source counts. For a single site $i$ we have $s_i=1$. On this
+site the neighborhood counts into $X$ are 9 everywhere except 0 at the
+chosen vertex. Average these counts on each of the three levels of the
+form of a triple $T=\{i,j,k\}$. One average is 8 and the others are 9.
+All contributions except those from $j,k$ are constant across levels,
+by independence of directions (including the layer direction).
+Thus the frequencies of the three labels on $X$ from $j,k$ differ by
+one, with the smaller frequency at the selected label at $i$.
+In particular $s_j+s_k\equiv2\pmod3$. The closure $4,10,18,25$ from
+Section 4 gives $s_i\equiv1\pmod3$ at every source. Their sum is 25.
+
+On every external triple the three chosen labels must now be distinct,
+so their sum vanishes. This is a system of 79 affine equations in 75
+unknowns. The distributed witness gives coefficient and augmented ranks
+75 and 76. More generally, for fixed choices of all linear forms, the
+map from 83 free constants to right sides modulo the column space is
+surjective. Indeed allowing all 158 non-reference constants plainly
+surjects. Translating the 25 source coordinates and subtracting a common
+constant on each triple resets the 75 dashed differences to zero by the
+invertible system of Section 4. These operations change the right sides
+only by a column combination since $3=0$ in $\F_3$.
+
+The quotient has dimension at least four. Thus at most $3^{79}$ of the
+$3^{83}$ choices give consistent equations, including the zero choice.
+Passing to nonzero vectors modulo sign leaves a fraction greater than
+$80/81$ inconsistent, and $80N/81>2^{1206}$.
+
+\smallskip
+{\small
+[P] D. Plummer, \href{https://doi.org/10.5281/zenodo.25391694}{\emph{Strongly regular graphs with parameters $(700,243,90,81)$ from a triplane and a Steiner triple system}}, 2026.
+
+[M] C. J. Mitchell, \href{https://chrismitchell.net/aifosd.pdf}{\emph{An infinite family of symmetric designs}}, Discrete Math. 26 (1979), 247--250.
+
+[DW] J. Doyen and R. M. Wilson, embedding theorem for Steiner triple systems,
+\href{https://webspace.maths.qmul.ac.uk/p.j.cameron/design/encyc/sts/m/}{statement in the Encyclopaedia of Design Theory}.}
+\end{document}

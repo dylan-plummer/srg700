@@ -1,4 +1,4 @@
-"""Exact arithmetic for the counting bound (Theorem 5.1) and the spectrum of srg(700,243,90,81)."""
+"""Exact arithmetic for the counting bound (Theorem 6.1) and the spectrum of srg(700,243,90,81)."""
 from fractions import Fraction as Fr
 from math import factorial, perm, log10
 import sys

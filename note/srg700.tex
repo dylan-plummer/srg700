@@ -4,6 +4,7 @@
 \usepackage[margin=1.1in]{geometry}
 \usepackage{amssymb,amsmath,mathtools}
 \usepackage{booktabs}
+\usepackage{multicol}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
 \hypersetup{pdftitle={Strongly regular graphs with parameters (700,243,90,81) from a triplane and a Steiner triple system},pdfauthor={Dylan Plummer}}
 \usepackage{xcolor}
@@ -11,6 +12,9 @@
 % figure: values in F_3 (labels) and the four starters of the Steiner triple system
 \definecolor{valA}{HTML}{FDE725}\definecolor{valB}{HTML}{21918C}\definecolor{valC}{HTML}{440154}
 \colorlet{tySite}{black!70}\definecolor{tyE2}{HTML}{CC79A7}\definecolor{tyE3}{HTML}{E69F00}\definecolor{tyE4}{HTML}{0072B2}
+% figure 2: the seven source sites of a group (Okabe-Ito)
+\definecolor{srcA}{HTML}{E69F00}\definecolor{srcB}{HTML}{56B4E9}\definecolor{srcC}{HTML}{009E73}\definecolor{srcD}{HTML}{F0E442}
+\definecolor{srcE}{HTML}{0072B2}\definecolor{srcF}{HTML}{D55E00}\definecolor{srcG}{HTML}{CC79A7}
 \setlength{\emergencystretch}{1.5em}
 \renewcommand{\topfraction}{0.95}\renewcommand{\floatpagefraction}{0.6}
 
@@ -20,6 +24,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{construction}[theorem]{Construction}
+\newtheorem{example}[theorem]{Example}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -33,7 +38,7 @@
 \author{Dylan Plummer}
 \address{Postdoctoral Fellow, Case Western Reserve University School of Medicine, Cleveland, Ohio, USA\newline ORCID 0000-0002-8901-5369}
 \email{dylan.plummer@case.edu}
-\date{Version 1.0, 18 December 2026}
+\date{Version 2.0, 21 December 2026}
 
 \subjclass[2020]{05E30, 05B05, 05B07, 05B25}
 \keywords{strongly regular graph, symmetric design, Steiner triple system, affine design, block graph, partial geometry}
@@ -41,7 +46,7 @@
 \begin{document}
 
 \begin{abstract}
-We construct strongly regular graphs with parameters $(700,243,90,81)$, and hence $(700,456,293,304)$, a parameter set that was open in Brouwer's table. Twenty-five independent core vertices are joined to twenty-five copies of $\F_3^3$ along the blocks of a symmetric $2$-$(25,9,3)$ design. Inside a copy, vectors are adjacent when their last coordinates differ, and copies in a common triple of a Steiner triple system are joined by matching level sets of linear forms. This is the case $q=d=3$ of a construction from a symmetric $2$-$(q^d-q+1,q^{d-1},q^{d-2})$ design and a Steiner $2$-$(q^d-q+1,q,1)$ design, which gives infinite families beyond the table; counting conditions show that no other open parameter set in the table is reached, even by natural generalizations. The parameters are those of the block graph of a Steiner system $S(2,9,225)$, but our graphs have clique number at most $25$, so they are not such block graphs, and their complements are not point graphs of partial geometries $\mathrm{pg}(24,18,16)$. With the two designs fixed, the construction gives more than $3\cdot10^{192}$ isomorphism classes.
+We construct strongly regular graphs with parameters $(700,243,90,81)$, and hence $(700,456,293,304)$, a parameter set that was open in Brouwer's table. Twenty-five independent core vertices are joined to twenty-five copies of $\F_3^3$ along the blocks of a symmetric $2$-$(25,9,3)$ design. Inside a copy, vectors are adjacent when their last coordinates differ, and copies in a common triple of a Steiner triple system are joined by matching level sets of linear forms. This is the case $q=d=3$ of a construction from a symmetric $2$-$(q^d-q+1,q^{d-1},q^{d-2})$ design and a Steiner $2$-$(q^d-q+1,q,1)$ design, which gives infinite families beyond the table; counting conditions show that no other open parameter set in the table is reached, even by natural generalizations. The parameters are those of the block graph of a Steiner system $S(2,9,225)$, but our graphs have clique number at most $25$, so they are not such block graphs, and their complements are not point graphs of partial geometries $\mathrm{pg}(24,18,16)$. With the two designs fixed, the construction gives more than $3\cdot10^{192}$ isomorphism classes. If the triples inside a Steiner subsystem on $q^{d-1}-q+1$ sites carry the directions other than the last coordinate that vanish on the first coordinate axis, then the lines parallel to this axis can be redistributed among these sites, and the result is again strongly regular. For $q>2$ the core is determined by the graph, and this gives graphs outside the construction for $q=3$ and every $d\ge3$. On $700$ vertices it gives more than $2^{1206}$ pairwise non-isomorphic asymmetric graphs that are not block graphs of an $S(2,9,225)$ and whose complements are not point graphs of a $\mathrm{pg}(24,18,16)$.
 \end{abstract}
 
 \maketitle
@@ -70,6 +75,17 @@ There are strongly regular graphs $G$ and $G'$ with parameters $(700,243,90,81)$
 \end{enumerate}
 Moreover, with the two designs fixed, the construction gives more than $3\cdot10^{192}$ isomorphism classes of $\srg(700,243,90,81)$.
 \end{theorem}
+
+Section~\ref{sec:rematch} gives a second construction. Suppose the Steiner design contains a subdesign on $a-q+1$ points, and the blocks inside it are assigned the directions that vanish on the first unit vector. Then the lines parallel to the first coordinate axis in these sites can be permuted arbitrarily, carrying their edges to the other sites with them, and the result is again strongly regular (Theorem~\ref{thm:rematch}). For $q>2$ the core is determined by the graph (Lemma~\ref{lem:core}). So for $q>2$ the new graphs differ from those of Construction~\ref{con:main} as soon as one site receives lines from two sites (Corollary~\ref{cor:beyond}).
+
+\begin{theorem}\label{thm:new}
+\begin{enumerate}
+\item[(a)] For $q=3$ and every $d\ge3$ there are strongly regular graphs with the parameters of Theorem~\ref{thm:main} that are not isomorphic to any graph of Construction~\ref{con:main}, even with other affine designs at the sites (Remark~\ref{rem:affine}).
+\item[(b)] There are more than $2^{1206}$ pairwise non-isomorphic strongly regular graphs with parameters $(700,243,90,81)$ that have trivial automorphism group, are not isomorphic to any graph of Construction~\ref{con:main} or Remark~\ref{rem:affine}, and are not block graphs of an $S(2,9,225)$, and whose complements are not point graphs of a $\mathrm{pg}(24,18,16)$.
+\end{enumerate}
+\end{theorem}
+
+Part (a) is Corollary~\ref{cor:infinite} and part (b) is Theorem~\ref{thm:family700}; Figure~\ref{fig:rematch} shows the rematching. The bound of Theorem~\ref{thm:700} counts graphs inside the construction, for one fixed pair of designs.
 
 Figure~\ref{fig:construction} shows the construction, drawn from $G$. It belongs to the family begun by Wallis~\cite{Wal71} and Fon-Der-Flaass~\cite{FDF02} and generalized by Muzychuk~\cite{Muz07}: copies of an affine design are attached to the points of a Steiner $2$-design, and two copies on a common block are joined by matching parallel classes. Here one parallel class of each copy is reserved for the edges inside the copy, and a core of independent vertices is attached through a symmetric design. A coclique attached through a symmetric design also appears in Kabanov's construction~\cite{Kab23}, where the rest of the graph is a divisible design graph and $\lambda=\mu$; Gavrilyuk and Kabanov~\cite[Theorem~1.1]{GK24} show that if the vertices outside a Hoffman coclique of a primitive strongly regular graph induce a proper divisible design graph, then $\lambda=\mu$. Our core is a Hoffman coclique (Corollary~\ref{cor:geometry}) and $\lambda\ne\mu$, so for $q\ge3$ the graph induced on the sites is not a proper divisible design graph. Within a natural generalization, configurations without a core reach no open parameter set (Remark~\ref{rem:reach}). The constructions of~\cite{Plu26}, where labeled cells are attached to a core and joined along the blocks of a group divisible design, follow a similar pattern.
 
@@ -296,6 +312,190 @@ $1046525$ & $262144$ & $66048$ & $65536$ & $4$ & $5$ & $S(2,256,261376)$ & $(102
 
 
 
+\section{Rematching lines}\label{sec:rematch}
+
+In this section $\Gamma$ is a graph of Construction~\ref{con:main} with $d\ge3$. For a vertex $u$ of a site, $x(u)$ denotes its first coordinate, which differs from the last coordinate $c(u)$ as $d\ge3$. A \emph{line} of a site is a coset of the span of the first unit vector $e_1$, that is, a set of $q$ vertices of the site that agree in every coordinate except the first. Each site contains $a$ lines.
+
+A set $S\subseteq I$ of $a-q+1$ sites is a \emph{subsystem} if the blocks of $\mathcal T$ contained in $S$ form a Steiner $2$-$(a-q+1,q,1)$ design. A block meeting $S$ in two sites is then contained in $S$. So each $i\in S$ lies in $(a-q)/(q-1)$ blocks inside $S$, and in $(w-1)/(q-1)-(a-q)/(q-1)=a$ blocks that meet $S$ only in $i$. On the other hand, exactly $(a-1)/(q-1)$ directions vanish on $e_1$, and $c$ is one of them. We say that $\Gamma$ is \emph{adapted} to $S$ if at every $i\in S$ the blocks inside $S$ are assigned the $(a-q)/(q-1)$ directions other than $c$ that vanish on $e_1$. The other $a$ blocks through $i$ then carry the directions that do not vanish on $e_1$, and each level set of such a form meets every line of $V_i$ in exactly one vertex.
+
+Let $S_1,\dots,S_m$ be pairwise disjoint subsystems to which $\Gamma$ is adapted. Put $W_h=\bigcup_{i\in S_h}V_i$, and for each $h$ let $\pi_h$ be any permutation of the set of the $(a-q+1)a$ lines contained in $W_h$. Let $\sigma$ be the permutation of the vertex set that maps a vertex $u$ on a line $\ell\subseteq W_h$ to the vertex of $\pi_h(\ell)$ with first coordinate $x(u)$, and fixes all other vertices. We call $\sigma(u)$ the \emph{source} of $u$, and the site containing it the \emph{source site} of $u$. The \emph{rematched graph} $\Gamma^\pi$ has the same vertex set as $\Gamma$, and two vertices $u,v$ are adjacent in $\Gamma^\pi$ when
+\begin{itemize}
+\item $u,v\in W_h$ for some $h$, or one of them lies in $P$, and $u\sim v$ in $\Gamma$; or
+\item in all other cases, $\sigma(u)\sim\sigma(v)$ in $\Gamma$.
+\end{itemize}
+In words, the edges inside each $W_h$ and at the core are kept, and every other edge travels with the lines.
+
+\begin{theorem}\label{thm:rematch}
+$\Gamma^\pi$ is strongly regular with the same parameters as $\Gamma$.
+\end{theorem}
+
+\begin{proof}
+Let $A$ and $A^\pi$ be the adjacency matrices, and let $\Sigma$ be the permutation matrix with $\Sigma e_u=e_{\sigma(u)}$, so that $(\Sigma^\top A\Sigma)_{uv}=A_{\sigma(u)\sigma(v)}$. Let $U$ be the space of vectors that are constant on every line contained in $W_1\cup\dots\cup W_m$, and let $\Pi$ be the orthogonal projection onto $U$. Since $\sigma$ maps lines onto lines and fixes all other vertices, $\Sigma U=U$, so $\Sigma$ commutes with $\Pi$. Put
+\[
+Q=\Pi+\Sigma(I-\Pi).
+\]
+Then $Q$ is the identity on $U$ and agrees with $\Sigma$ on $U^\perp$. So $Q$ is orthogonal, $Q^\top=\Pi+\Sigma^\top(I-\Pi)$, and $Q\one=\one$. Moreover $Q$ is block diagonal, with blocks $Q_h$ on $W_h$ and the identity elsewhere. We show that $Q^\top AQ=A^\pi$, block by block.
+
+Outside $W_1\cup\dots\cup W_m$ nothing changes. The blocks of $A$ with rows in $W_h$ and columns in $W_h\cup P$ come from (E1), from (E2) and from (E3) for blocks inside $S_h$. Their entries do not change when a vertex of $W_h$ is moved along its line, because the forms of the blocks inside $S_h$ vanish on $e_1$. So these blocks of $A$ vanish on $U^\perp$ and take values in $U$, and conjugation by $Q$ leaves them unchanged, as does the rematching.
+
+Now let $v$ be a vertex outside $W_h\cup P$. Its site is not in $S_h$, so for every $i\in S_h$ the block through $i$ and the site of $v$ meets $S_h$ only in $i$. Hence $N(v)\cap W_h$ meets every line of $W_h$ in exactly one vertex. For the indicator vector $f$ of such a set, $\Pi f=\frac1q\one_{W_h}$ is fixed by $\Sigma$, so
+\[
+Q_h^\top f=\Pi f+\Sigma^\top(f-\Pi f)=\Sigma^\top f.
+\]
+Therefore $Q_h^\top A_{W_hY}=\Sigma_h^\top A_{W_hY}$ whenever $Y$ is the vertex set of a site outside $S_h$, where $\Sigma_h$ is the block of $\Sigma$ on $W_h$. If $Y=W_{h'}$ with $h'\ne h$, the rows of this matrix again meet every line of $W_{h'}$ in one vertex, and the same argument on the right gives $Q_h^\top A_{W_hW_{h'}}Q_{h'}=\Sigma_h^\top A_{W_hW_{h'}}\Sigma_{h'}$. These are exactly the blocks of $A^\pi$.
+
+So $A^\pi=Q^\top AQ$. Since $Q$ is orthogonal and $Q\one=\one$, we have $Q^\top JQ=J$, and $A^\pi$ satisfies $A^2=(k-\mu)I+(\lambda-\mu)A+\mu J$ because $A$ does.
+\end{proof}
+
+As in Godsil--McKay switching~\cite{GM82}, the new adjacency matrix is conjugate to the old one by an orthogonal matrix that fixes $\one$. To see that the rematched graphs are new, we first show that the core can be found in the graph.
+
+\begin{lemma}\label{lem:core}
+Let $q>2$, and let $\Delta$ be a graph of Construction~\ref{con:main}, of Remark~\ref{rem:affine} or of Theorem~\ref{thm:rematch}, with core $P$. Call an independent set $C$ of size $w$ \emph{covered} if the independent sets $C'$ of size $w$ with $|C\cap C'|=w-a$ together contain every vertex outside $C$. Then $P$ is the only covered independent set of size $w$. In particular, every isomorphism between two such graphs maps core onto core and sites onto sites.
+\end{lemma}
+
+\begin{proof}
+We use only that $\Delta$ is strongly regular with the parameters of Theorem~\ref{thm:main}, that $P$ is independent, that the neighbors in $P$ of every vertex of $V_i$ are the points of $B_i$, and that $V_i$ induces a complete multipartite graph whose $q$ parts (the layers) have $a$ vertices each. Rematching keeps all these edges.
+
+\emph{Hoffman cocliques.} The eigenvalues are $qa^2$, $(q-1)a$ and $-a$, so the Hoffman bound~\cite{BvM} is $w(qa+1)a/(qa^2+a)=w$. Hence every vertex outside an independent set $C$ of size $w$ has exactly $a$ neighbors in $C$, as in the proof of Corollary~\ref{cor:geometry}.
+
+\emph{Shape.} Let $\ell=|C\cap P|$, let $p$ be the indicator vector of $C\cap P$, let $z_i=|C\cap V_i|$, and let $D$ be the incidence matrix with rows $\one_{B_i}$, so that $DD^\top=D^\top D=(a-b)I+bJ$. Counting the neighbors in $C$ of each core point gives $D^\top z=a(\one-p)$. Multiplying by $D$ and using $\sum_iz_i=w-\ell$, $a-b=(q-1)b$ and $qa-w=q-1$, we obtain
+\[
+z_i=1+\frac{\ell-q\,|C\cap B_i|}{q-1}\qquad(i\in I).
+\]
+If $\ell=0$, then $z=\one$. Suppose $\ell>0$ and $C\ne P$. A site whose block meets $C\cap P$ contains no vertex of $C$, so for such $i$ the formula gives $|C\cap B_i|=(q-1+\ell)/q$. For the other sites it gives $z_i=(q-1+\ell)/(q-1)$. Both kinds of sites occur, because $\ell>0$ and $C\not\subseteq P$. Therefore $q(q-1)$ divides $q-1+\ell$, say $q-1+\ell=q(q-1)h$ with $h\ge1$, and
+\begin{equation}\label{eq:shape}
+\ell=(q-1)(qh-1),\qquad z_i\in\{0,qh\},\qquad |C\cap B_i|\in\{0,(q-1)h\}.
+\end{equation}
+The occupied sites are those whose blocks miss $C\cap P$, and there are $(w-\ell)/(qh)=a/h-q+1$ of them. In particular $h$ divides $a$, so $h$ is a power of the prime dividing $q$. We say that $C$ has \emph{type} $h$, and type $0$ if $\ell=0$.
+
+\emph{Large intersections.} Let $C_1,C_2\ne P$ be independent sets of size $w$, with types $h_1,h_2$ and core indicators $p_1,p_2$. We show that $|C_1\cap C_2|<w-a=(q-1)a-q+1$ unless $C_1\cap P=C_2\cap P$.
+\begin{itemize}
+\item If $h_1=0<h_2$, then $C_1$ has one vertex in each site, so $|C_1\cap C_2|\le a/h_2-q+1\le a-q+1<w-a$, since $q>2$.
+\item If $0<h_1<h_2$, then $h_1\le h_2/2$, as both are powers of one prime. The intersection consists of at most $(q-1)(qh_1-1)$ core points and at most $qh_1$ vertices in each of the $a/h_2-q+1$ sites occupied by $C_2$, so
+\[
+|C_1\cap C_2|\le(q-1)(qh_1-1)+qh_1\Bigl(\frac a{h_2}-q+1\Bigr)=qa\frac{h_1}{h_2}-q+1\le\frac{qa}2-q+1<w-a .
+\]
+\item Suppose $h_1=h_2=h\ge1$ and $p_1\ne p_2$. Then $Dp_j$ has entries in $\{0,(q-1)h\}$, and its support, the set of sites not occupied by $C_j$, has the same size for $j=1,2$. Since $D$ is invertible, the two supports differ. So some block meets $C_1\cap P$ in $(q-1)h$ points and misses $C_2\cap P$, and $r=|(C_1\cap P)\setminus C_2|\ge(q-1)h$. Let $s$ be the number of sites occupied by $C_1$ but not by $C_2$; equally many sites are occupied by $C_2$ but not by $C_1$. As $\|p_1-p_2\|^2=2r$ and $\one^\top(p_1-p_2)=0$,
+\[
+2s(q-1)^2h^2=\|D(p_1-p_2)\|^2=2(a-b)r .
+\]
+The set $C_1$ loses $r$ core points and the $qhs$ vertices in these $s$ sites, so
+\[
+|C_1\setminus C_2|\ge r+qh\,\frac{(a-b)r}{(q-1)^2h^2}=r+\frac{ar}{(q-1)h}\ge(q-1)h+a>a,
+\]
+and $|C_1\cap C_2|<w-a$.
+\end{itemize}
+
+\emph{Conclusion.} The core is covered: for each site $V_i$ and each layer $L$ of it, $(P\setminus B_i)\cup L$ is an independent set of size $w$ that meets $P$ in $w-a$ points, and these sets contain all site vertices. Conversely, let $C\ne P$ be covered. Some sets $C'$ with $|C\cap C'|=w-a$ contain the points of $P\setminus C$. By the previous step every such $C'\ne P$ has $C'\cap P=C\cap P$, so $P$ is one of these sets and $\ell=w-a=(q-1)(a-1)$. By~\eqref{eq:shape}, $C$ has type $b$ and occupies a single site $V_{i_0}$. Every $C'\ne P$ with $|C\cap C'|=w-a$ has the same intersection with $P$, so it also occupies only $V_{i_0}$. Then no vertex of another site is covered, a contradiction.
+
+Finally, the sites are the classes of vertices outside $P$ with equal neighborhoods in $P$, as the blocks $B_i$ are distinct.
+\end{proof}
+
+\begin{corollary}\label{cor:beyond}
+Let $q>2$ and let $\Gamma^\pi$ be as in Theorem~\ref{thm:rematch}. Suppose that some site $V_i$ with $i\in S_h$ contains vertices of two different source sites. Then $\Gamma^\pi$ is not isomorphic to any graph of Construction~\ref{con:main} or Remark~\ref{rem:affine}.
+\end{corollary}
+
+\begin{proof}
+Some site $V_j$ lies outside $W_1\cup\dots\cup W_m$. Indeed, $w=q(a-q+1)+(q-1)^2$ and $0<(q-1)^2<a-q+1$ as $a\ge q^2$, so $a-q+1$ does not divide $w$, and disjoint subsystems cannot cover $I$.
+
+In a graph of Construction~\ref{con:main} or Remark~\ref{rem:affine}, the neighborhood in $V_j$ of a vertex of $V_i$ is one of the $q$ blocks of the parallel class assigned to the block of $\mathcal T$ through $i$ and $j$. So the vertices of $V_i$ have exactly $q$ distinct neighborhoods in $V_j$.
+
+In $\Gamma^\pi$, a vertex $u\in V_i$ with source site $s$ has $N(u)\cap V_j=N_\Gamma(\sigma(u))\cap V_j$, a level set at $j$ of the form of the block through $s$ and $j$. For two source sites $s\ne s'$ in $S_h$ these blocks are different, because the block through $s$ and $s'$ lies inside $S_h$. So their forms at $j$ have different directions, and their level sets are different. The sources of the vertices of $V_i$ with source site $s$ fill whole lines of $V_s$, on which the form of the block through $s$ and $j$ takes all $q$ values. So the vertices of $V_i$ have at least $2q$ distinct neighborhoods in $V_j$. By Lemma~\ref{lem:core}, an isomorphism maps sites to sites, so it would preserve these numbers.
+\end{proof}
+
+\begin{corollary}\label{cor:infinite}
+For $q=3$ and every $d\ge3$ there are strongly regular graphs with the parameters of Theorem~\ref{thm:main} that are not isomorphic to any graph of Construction~\ref{con:main} or Remark~\ref{rem:affine}.
+\end{corollary}
+
+\begin{proof}
+Here $w=3^d-2$ and $a-q+1=3^{d-1}-2$. The symmetric design exists by Mitchell's theorem (Section~\ref{sec:family}). Both $w$ and $3^{d-1}-2$ are congruent to $1$ modulo $6$, and $w\ge2(3^{d-1}-2)+1$. So by the theorem of Doyen and Wilson~\cite{DW73} there is a Steiner triple system on $w$ points with a subsystem $S$ on $3^{d-1}-2$ points. By the counts above, the directions can be chosen so that $\Gamma$ is adapted to $S$. Let $\pi$ exchange one line of a site of $S$ with one line of another site of $S$, and apply Corollary~\ref{cor:beyond}.
+\end{proof}
+
+For $q=4$ and $5$ the same argument needs Steiner $2$-$(w,q,1)$ designs with a subdesign on $a-q+1$ points; we have not pursued this.
+
+\section{Rematched graphs on 700 vertices}\label{sec:rem700}
+
+Take $q=d=3$ again and write $u=(x,y,c)$. The lines of a site are the nine sets $\{(x,y,c):x\in\F_3\}$ with $(y,c)$ fixed, and a subsystem is a Fano plane.
+
+\emph{The designs.} The triplane is that of Section~\ref{sec:700} with its blocks renumbered: block $i$ here is block $\rho(i)$ there, where
+\[
+\bigl(\rho(0),\dots,\rho(24)\bigr)=(19,4,10,11,24,2,23,6,16,22,3,21,8,0,20,12,18,13,7,5,17,14,9,1,15).
+\]
+The Steiner triple system on $I=\{0,\dots,24\}$ is listed in Appendix~\ref{app:data}. It was found by an exact cover search with three prescribed Fano planes, on the \emph{groups} $G_0=\{0,\dots,6\}$, $G_1=\{7,\dots,13\}$ and $G_2=\{14,\dots,20\}$. In the local numbering $r=i-7g$ of the sites $i\in G_g$, the lines of each plane are $\{0,1,2\}$, $\{0,3,4\}$, $\{0,5,6\}$, $\{1,3,5\}$, $\{1,4,6\}$, $\{2,3,6\}$ and $\{2,4,5\}$. The sites $21,\dots,24$ are the \emph{single sites}. The $21$ triples inside groups are \emph{internal}; the other $79$ triples are \emph{external}, and the three sites of an external triple lie in different groups or are single sites. The lines of $G_g$ are numbered $9r+3y+c$, where $r$ is the local number of the site.
+
+\emph{Forms.} Appendix~\ref{app:data} gives, for every triple, the coefficient vectors of $x,y,c$ of its three forms, in the order of its sites. At every site the twelve forms and $c$ represent the thirteen directions. At sites in groups, the internal forms have $x$-coefficient $0$ and the external forms do not, so these forms are adapted to $G_0$, $G_1$ and $G_2$. In each external triple the first form is the \emph{reference}, and two flags give the type of the second and third positions: \emph{fixed} (\texttt{-}), whose form and constant $0$ are kept; \texttt{b}, whose form is kept up to sign and whose constant is free; and \texttt{a}, whose form may in addition be exchanged with the other forms flagged \texttt{a} at the same site. There are $75$ fixed positions and $83$ positions flagged \texttt{a} or \texttt{b}. Let $f_i$ be the number of positions flagged \texttt{a} at site $i$; then $f_i=0$ for $i\le8$, and $f_9,\dots,f_{24}$ are $1,2,3,4,3,4,5,4,4,4,5,5,8,8,8,8$.
+
+\begin{construction}\label{con:family}
+A member of the family is given by the following choices.
+\begin{enumerate}
+\item[(i)] For each group, one of the $30$ labeled Fano planes on its seven sites. The internal triples and their forms are carried to it by the permutation $r\mapsto p(r)$ of the local numbers that maps the plane of Appendix~\ref{app:data} to it and has the lexicographically smallest sequence $(p(0),\dots,p(6))$.
+\item[(ii)] At each site $i$, a permutation of the forms in the $f_i$ positions flagged \texttt{a} at $i$.
+\item[(iii)] A sign for the form in each of the $83$ positions flagged \texttt{a} or \texttt{b}.
+\item[(iv)] A nonzero vector $e\in\F_3^{83}$ of constants for these positions, in the order of Appendix~\ref{app:data}, whose last nonzero entry is $1$. All other constants are $0$.
+\item[(v)] For each group $G_g$, a permutation $\pi_g$ of its $63$ lines, mapping each line to its source line, such that every site of $G_g$ receives lines from at least two sites and $\pi_g(1)<\pi_g(2)$.
+\end{enumerate}
+The label $L_{iT}$ is the chosen form plus the chosen constant. The member is the rematched graph $\Gamma^\pi$ of the resulting graph $\Gamma$ of Construction~\ref{con:main}.
+\end{construction}
+
+Let $\iota_g$ be the permutation $(y,c)\mapsto(-y,-c)$ of the lines of $G_g$, applied in every site of $G_g$. It exchanges the lines $1$ and $2$.
+
+\begin{theorem}\label{thm:family700}
+The members of Construction~\ref{con:family} are pairwise non-isomorphic strongly regular graphs with parameters $(700,243,90,81)$ and trivial automorphism group. None of them is isomorphic to a graph of Construction~\ref{con:main} or Remark~\ref{rem:affine}, and none is the block graph of an $S(2,9,225)$. Their number is
+\[
+N=(30M)^3\Bigl(\prod_{i\in I}f_i!\Bigr)\,2^{83}\,\frac{3^{83}-1}2>2^{1206.2},\qquad M=\frac12\sum_{r=0}^7(-1)^r\binom7r\frac{7!}{(7-r)!}\,(9!)^r\,(63-9r)!,
+\]
+and more than $80N/81>2^{1206}$ members have no independent set of size $25$ disjoint from the core. The complements of the latter are not point graphs of a $\mathrm{pg}(24,18,16)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Strong regularity and the count.} The groups are subsystems to which $\Gamma$ is adapted, so every member is strongly regular by Theorem~\ref{thm:rematch}. Call a site of $G_g$ \emph{pure} if it receives all nine lines from one site. Inclusion--exclusion over the sets of $r$ sites required to be pure, which receive their lines from $r$ distinct sites, gives $2M$ permutations without pure sites. Composition $\pi_g\iota_g$ with $\iota_g$ keeps this property and exchanges the images of the lines $1$ and $2$, so exactly half of them satisfy $\pi_g(1)<\pi_g(2)$. Hence there are $N$ choices. Its exact value, $N>2^{1206.27}$, is computed in \texttt{verify/rematch.py}.
+
+Let $\varphi$ be an isomorphism from a member $\Gamma_1^{\pi_1}$ to a member $\Gamma_2^{\pi_2}$, with permutations $\sigma_1,\sigma_2$ as in Section~\ref{sec:rematch}. We show that all choices agree and that $\varphi$ is the identity.
+
+\emph{Sites.} By Lemma~\ref{lem:core}, $\varphi$ maps $P$ onto $P$ and sites onto sites. Call two sites \emph{related} if each has exactly three distinct neighborhoods in the other. Two sites of one group are related, because the edges between them come from an internal triple and are kept; two single sites are related as well. A site of a group has at least six distinct neighborhoods in each single site, as in the proof of Corollary~\ref{cor:beyond}. So the single sites are exactly the sites with three related sites, and $\varphi$ induces an automorphism of the triplane that fixes the set of blocks $\{B_{21},\dots,B_{24}\}$. On the incidence graph of the triplane, with the points, the blocks of group sites and the blocks of single sites as initial colors, color refinement separates all $50$ vertices (after five rounds, with $3,6,13,32,48,50$ classes). So $\varphi$ fixes every core point and every site.
+
+\emph{Lines and planes.} Let $i\in G_g$. The internal forms at $i$ represent the three directions in $(y,c)$ other than $c$. So two vertices of $V_i$ lie on a common line exactly when they have the same neighborhoods in all other sites of $G_g$. Two sites $j,k$ of $G_g$ induce the same partition of $V_i$ by neighborhoods exactly when $\{i,j,k\}$ is a triple. So $\varphi$ maps lines to lines, and $\Gamma_1$ and $\Gamma_2$ have the same Fano planes, that is, the same choices (i). Identify the lines of $V_i$ with $\F_3^2$ through $(y,c)$. The permutation induced by $\varphi$ preserves the partitions by $c$ and by the internal forms. A permutation of $\F_3^2$ that preserves the partitions by $y$ and by $c$ acts on each coordinate by a permutation of $\F_3$, which is affine, and preserving the partition by $y+c$ forces equal slopes. So $\varphi$ acts on the lines of $V_i$ as $(y,c)\mapsto s_i(y,c)+t_i$ with $s_i=\pm1$. On an internal triple $\{i,j,k\}$, adjacency between $V_i$ and $V_j$ is equality of the labels, which have zero constants. It is preserved only if $s_i=s_j$ and the three forms take equal values at $t_i$, $t_j$ and $t_k$. So $s_i$ is constant on $G_g$, and the translations satisfy $14$ homogeneous linear equations in $14$ unknowns. For any plane this is the system of the plane of Appendix~\ref{app:data} with its unknowns relabeled, and that system has rank $14$ (\texttt{verify/rematch.py}). So $t_i=0$. Thus on the lines of each group $G_g$, $\varphi$ acts as the identity or as $\iota_g$.
+
+\emph{Source coordinates.} Let $H(\cdot)$ denote the spanning subgraph formed by the edges between different groups, counting each single site as a group of its own, and the edges inside single sites. By the definition of $\Gamma^\pi$, $\sigma_k$ is an isomorphism from $H(\Gamma_k^{\pi_k})$ to $H(\Gamma_k)$, and $H(\Gamma_k)$ depends only on the choices (ii)--(iv). So $\psi=\sigma_2\varphi\sigma_1^{-1}$ is an isomorphism from $H(\Gamma_1)$ to $H(\Gamma_2)$ that maps each group and each single site onto itself. In $H(\Gamma_k)$, two vertices of a group lie in the same site exactly when their neighborhoods in $V_{21}$ are equal or disjoint, because level sets of one form are equal or disjoint and level sets of different directions meet in three vertices. So $\psi$ permutes the sites of each group. For a single site $i$, two sites $j,k$ induce the same partition of $V_i$ exactly when $\{i,j,k\}$ is a triple. Starting from the single sites and naming the third site of every triple that contains a single site and another named site, one names $4$, $10$, $18$ and then all $25$ sites. So $\psi$ maps every site $V_m$ onto itself.
+
+At every site, four of the directions in positions not flagged \texttt{a} (counting $c$ at the single sites) are in general position, that is, any three are independent (\texttt{verify/rematch.py}). The isomorphism $\psi$ preserves their partitions, so as before it acts on $V_m$ as $u\mapsto s_mu+t_m$. In particular $\psi$ preserves every direction. As the forms in positions flagged \texttt{a} at a site have different directions, the choices (ii) agree. On a triple with reference $i$ and a fixed position $j$, both graphs have the same forms and zero constants at $i$ and $j$. So $\psi$ preserves adjacency between $V_i$ and $V_j$ only if $s_i=s_j$ and the two forms take equal values at $t_i$ and $t_j$. The $75$ fixed positions connect all $25$ sites, so all $s_m$ are equal to some $s$, and their $75$ equations on the $75$ coordinates of the translations have rank $75$ (\texttt{verify/rematch.py}). So $\psi=s\cdot\mathrm{id}$. On a triple with reference $i$ and a position $j$ flagged \texttt{a} or \texttt{b}, let the labels at $j$ be $\epsilon\phi+e$ in $\Gamma_1$ and $\epsilon'\phi+e'$ in $\Gamma_2$, for a form $\phi$. Then $\psi$ preserves adjacency between $V_i$ and $V_j$ only if $\epsilon=\epsilon'$ and $e=se'$. So the choices (iii) agree, and the constant vectors of $\Gamma_1$ and $\Gamma_2$ differ by the factor $s$. As both have last nonzero entry $1$, $s=1$, and the choices (iv) agree.
+
+\emph{Matchings.} Now $\psi$ is the identity, so $\sigma_2\varphi=\sigma_1$ outside $P$. On the lines of $G_g$, $\varphi$ is the identity or $\iota_g$, so $\pi_{1,g}=\pi_{2,g}$ or $\pi_{1,g}=\pi_{2,g}\iota_g$. The second is impossible, because $\iota_g$ exchanges the lines $1$ and $2$ and both permutations satisfy (v). So all choices agree, and then $\varphi=\sigma_2^{-1}\sigma_1$ is the identity. In particular every member is asymmetric.
+
+\emph{Not from Construction~\ref{con:main}.} Every member satisfies the hypotheses of Corollary~\ref{cor:beyond}.
+
+\emph{Steiner systems.} In the block graph of an $S(2,9,225)$ every vertex lies in a clique of size $28$. Core point $17$ lies in the blocks of the sites $0,1,3,4,5$ of $G_0$, and any five points of a Fano plane contain three non-collinear points $i,j,k$. The neighbors of the core point form nine sites, so a clique of size $28$ through it has three vertices in each of these sites, one in each layer. The three vertices in $V_i$ have common neighbors in $V_j$ and in $V_k$. So they have equal labels toward the triple through $i$ and $j$, and toward the triple through $i$ and $k$. These two internal forms are independent forms in $(y,c)$, so the three vertices have the same $(y,c)$ and lie in the same layer, a contradiction.
+
+\emph{Partial geometries.} Let $X$ be an independent set of size $25$ disjoint from $P$. By the proof of Lemma~\ref{lem:core}, $X$ has one vertex in each site; let $x_i$ be its vertex in a single site $i$, and let $s_m$ be the number of vertices of $X$ with source site $m$. Let $T=\{i,j,k\}$ be a triple with $i$ a single site, and let $\Lambda$ be a level set of $L_{iT}$. Every vertex outside $X$ has $9$ neighbors in $X$. So the vertices of $\Lambda$ have $81-9\delta$ neighbors in $X$ in total, where $\delta=1$ if $x_i\in\Lambda$ and $\delta=0$ otherwise. Count the same pairs from the side of $X$. The vertex $x_i$ is adjacent to the $6$ vertices of $\Lambda$ outside its layer. A vertex of $X$ with source site $m\notin T$ is adjacent to a level set at $i$ of a different direction, which meets $\Lambda$ in $3$ vertices. A vertex of $X$ with source site $j$ or $k$ is adjacent to $\Lambda$ or to another level set of $L_{iT}$; let $n_\Lambda$ be the number of those adjacent to $\Lambda$. Then
+\[
+81-9\delta=6+3(24-s_j-s_k)+9n_\Lambda,\qquad\text{so}\qquad 9n_\Lambda=3(1+s_j+s_k)-9\delta ,
+\]
+and $s_j+s_k\equiv2\pmod3$. Since $s_i=1$ at the single sites, the naming sequence above gives $s_m\equiv1\pmod3$ at every site. As $\sum_ms_m=25$, every $s_m=1$. So $\sigma(X)$ has one vertex $u_m$ in each site $V_m$. On an external triple $T$ these three vertices are pairwise non-adjacent in $\Gamma$, so their labels are pairwise different and sum to $0$:
+\begin{equation}\label{eq:extsystem}
+\sum_{m\in T}L_{mT}(u_m)=0\qquad(T\text{ external}).
+\end{equation}
+This is a system of $79$ affine equations in the $75$ coordinates of the $u_m$, of the form $Ku=-R(e)$, where $K$ depends on the choices (ii) and (iii), and $R(e)_T$ is the sum of the constants on $T$. If the constants at all $158$ non-reference positions were free, $R$ would map onto $\F_3^{79}$, since every triple has its own two positions. Any such vector of constants can be moved, without changing $R(e)$ modulo the column space of $K$, to one that vanishes at the fixed positions. Indeed, choose translations $t_m$ with $e_{jT}-\phi_{jT}(t_j)+\phi_{iT}(t_i)=0$ at every fixed position $j$ of a triple $T$ with reference $i$, where $\phi$ denotes the forms; this is possible by the rank $75$ found above. Then replace every constant $e_{mT}$ by $e_{mT}-\phi_{mT}(t_m)+\phi_{iT}(t_i)$. This keeps the reference constants $0$, makes the fixed constants $0$, and changes $R(e)$ by $-Kt$, since the three added terms $\phi_{iT}(t_i)$ sum to $0$ in $\F_3$. So $R$ maps the $83$ free constants onto the quotient of $\F_3^{79}$ by the column space of $K$, and this quotient has dimension at least $4$. Hence at most $3^{79}$ of the $3^{83}$ vectors $e$, including $0$, make~\eqref{eq:extsystem} consistent, and at most $(3^{79}-1)/2$ of the $(3^{83}-1)/2$ normalized nonzero vectors do, a fraction less than $1/81$. For the remaining members every independent $25$-set meets $P$. A $\mathrm{pg}(24,18,16)$ whose point graph is the complement would have $700\cdot19/25=532$ lines, each an independent $25$-set of the graph, but at most $25\cdot19=475$ lines meet $P$.
+\end{proof}
+
+\begin{figure}[tp]
+\centering
+\input{figures/fig_rematch.tikz}
+\caption{Rematching in the witness of Example~\ref{ex:witness}, drawn from the graph. (a) A site of a group, drawn as in Figure~\ref{fig:construction}; its nine lines are the rows. An internal form (here at site $0$ toward the triple $\{0,1,2\}$) is constant on lines, an external form (toward the triple $\{0,7,18\}$) takes all three values on every line. (b) The $63$ lines of $G_0$, one block per site and one cell per line, colored by the site they come from; the digit gives that site where it differs. The sites $0$ and $1$, $2$ and $3$, $4$ and $5$, and $5$ and $6$ swap one line each, and site $0$ also permutes three of its own lines; site $5$ receives lines from three sites. (c) Number of distinct neighborhoods of each site of $G_0$ in each single site: $3$ in every graph of Construction~\ref{con:main}, at least $6$ here.}
+\label{fig:rematch}
+\end{figure}
+
+\begin{example}[The witness]\label{ex:witness}
+Take the planes of Appendix~\ref{app:data}, the identity permutations in (ii), all signs $+$, the constant $1$ at the first flagged position (site $12$ of the triple $\{3,12,14\}$) and $0$ elsewhere, and in every group the permutation
+\[
+\pi=(0\,2\,1)(8\,9)(26\,27)(44\,45)(53\,54)
+\]
+of the lines, so $\pi(0)=2$, $\pi(1)=0$, $\pi(2)=1$. In local numbering, the sites $0$ and $1$, $2$ and $3$, $4$ and $5$, and $5$ and $6$ exchange one line each, and site $0$ also permutes three of its own lines (Figure~\ref{fig:rematch}). This member is the graph in \texttt{graphs/srg700\_243\_90\_81\_rematch.g6}, and its complement is in \texttt{graphs/srg700\_456\_293\_304\_rematch.g6}. For it, the system~\eqref{eq:extsystem} has ranks $75$ and $76$, so it has no independent set of size $25$ disjoint from $P$. Its sites of groups have between $6$ and $9$ distinct neighborhoods in each single site, and bliss confirms $|\Aut|=1$. Its clique number is $17$ (computed with igraph).
+\end{example}
+
+\begin{remark}[A local certificate]\label{rem:codegree}
+The witness can also be told apart from Construction~\ref{con:main} without Lemma~\ref{lem:core}. Let $\Delta$ be a graph of Construction~\ref{con:main} or Remark~\ref{rem:affine} with $q=d=3$, and let $p$ be a core point. For $u,v\in N(p)$ consider $|N(u)\cap N(v)\cap N(p)|$. On the diagonal it is $\lambda=90$. For distinct $u,v$ in one site the own site contributes $18-9\delta$, and each other site of $p$ contributes $0$ or $9$. For $u,v$ in different sites $i,j$ the two own sites contribute $6$ each, and the other seven sites of $p$ contribute $3$ each, except that the third site of the triple through $i$ and $j$, if it is a site of $p$, contributes $0$ or $9$. So the values are $30$, $33$ or $39$. Hence every row of this matrix has exactly $27$ entries divisible by $9$. In the witness no vertex has this property (\texttt{verify/rematch.py}), while all $25$ core points of $G$ have it.
+\end{remark}
+
 \section{Remarks}\label{sec:remarks}
 
 \begin{remark}[Reach within the table]\label{rem:reach}
@@ -310,12 +510,12 @@ together with $k=\kappa+\xi+r(s-1)a=k_P+\rho q^d$, $n=h+wq^d$, $w\kappa=h\rho$, 
 \end{remark}
 
 \begin{remark}[Variations at $700$]
-Any triplane on $25$ points and any Steiner triple system on $25$ points can be combined, and Remark~\ref{rem:affine} allows other affine resolvable $2$-$(27,9,4)$ designs at the sites. The counts of Section~\ref{sec:count} are for one fixed pair of designs.
+Any triplane on $25$ points and any Steiner triple system on $25$ points can be combined, and Remark~\ref{rem:affine} allows other affine resolvable $2$-$(27,9,4)$ designs at the sites. The counts of Section~\ref{sec:count} are for one fixed pair of designs; Section~\ref{sec:rem700} uses the same triplane, with its blocks renumbered, and another Steiner triple system.
 \end{remark}
 
 \section*{Verification}
 
-The repository \url{https://github.com/dylan-plummer/srg700}, archived at \url{https://doi.org/10.5281/zenodo.25391694}, contains the graphs, the original construction package and independent checks. The script \texttt{verify\_all.sh} runs the following:
+The repository \url{https://github.com/dylan-plummer/srg700}, archived at \url{https://doi.org/10.5281/zenodo.25504003}, contains the graphs, the original construction package and independent checks. The script \texttt{verify\_all.sh} runs the following:
 \begin{itemize}
 \item the original verifier, \texttt{construct/site700/verify.py}, which uses only the standard library;
 \item \texttt{verify/files.py}, which checks the four graph files and their complements, computes automorphism groups with bliss~\cite{JK07}, and reads the core, sites, triplane, triples and affine labels off the graphs to recompute Proposition~\ref{prop:ranks} and the combinatorics of Proposition~\ref{prop:transversal};
@@ -323,11 +523,13 @@ The repository \url{https://github.com/dylan-plummer/srg700}, archived at \url{h
 \item \texttt{verify/histograms.py}, for the triangle histograms of Proposition~\ref{prop:aut};
 \item \texttt{verify/bounds.py}, for the exact arithmetic of Theorem~\ref{thm:count};
 \item \texttt{verify/family\_table.py} and \texttt{verify/prior.py}, for Table~\ref{tab:family} and the comparison of Section~\ref{sec:family};
-\item \texttt{verify/reach.py}, for Remark~\ref{rem:reach}.
+\item \texttt{verify/reach.py}, for Remark~\ref{rem:reach};
+\item the original package of the rematching, \texttt{construct/fano700}, with its own verifier, which uses only the standard library;
+\item \texttt{verify/rematch.py}, for Sections~\ref{sec:rematch} and~\ref{sec:rem700}. It rebuilds the witness from the data, reads the sites, lines and source sites off the graph, and runs the test of Remark~\ref{rem:codegree} with $G$ as a positive control. It checks the ranks, the closure, the frames, the color refinement and the count used in the proof of Theorem~\ref{thm:family700}, the latter against brute force on small cases. It also builds random members of Construction~\ref{con:family}, which are asymmetric and pairwise non-isomorphic (bliss), with two positive controls showing that the normalizations in (iv) and (v) are needed.
 \end{itemize}
 
 \section*{Use of AI}
-The construction, including the general form of Theorem~\ref{thm:main}, and the original proofs were found by GPT~6.3 Astra (OpenAI). Claude Opus~5.5 (Anthropic) carried out the independent audit, the screen of Remark~\ref{rem:reach}, Section~\ref{sec:family} with its literature check, and Table~\ref{tab:family}, wrote the programs in \texttt{verify/} and the figure, and drafted this text. The author has verified every proof and every computational claim.
+The construction, including the general form of Theorem~\ref{thm:main}, and the original proofs were found by GPT~6.3 Astra (OpenAI). GPT~6.3 Astra also found the rematching of Sections~\ref{sec:rematch} and~\ref{sec:rem700}, including Lemma~\ref{lem:core}, the family of Construction~\ref{con:family} and the original proofs. Claude Opus~5.5 (Anthropic) carried out the independent audits, the screen of Remark~\ref{rem:reach}, Section~\ref{sec:family} with its literature check, and Table~\ref{tab:family}, wrote the programs in \texttt{verify/} and the figures, and drafted this text. The author has verified every proof and every computational claim.
 
 \begin{thebibliography}{99}
 \raggedright
@@ -335,8 +537,10 @@ The construction, including the general form of Theorem~\ref{thm:main}, and the 
 \bibitem{BrT} A.~E. Brouwer, Parameters of strongly regular graphs, \url{https://aeb.win.tue.nl/graphs/srg/srgtab.html}, table for $651$--$700$ vertices, accessed 18 December 2026.
 \bibitem{BvM} A.~E. Brouwer and H.~Van Maldeghem, \emph{Strongly Regular Graphs}, Encyclopedia of Mathematics and its Applications \textbf{182}, Cambridge University Press, 2022; doi:10.1017/9781009057226.
 \bibitem{CK86} R.~Calderbank and W.~M. Kantor, The geometry of two-weight codes, \emph{Bull. London Math. Soc.} \textbf{18} (1986), 97--122.
+\bibitem{DW73} J.~Doyen and R.~M. Wilson, Embeddings of Steiner triple systems, \emph{Discrete Math.} \textbf{5} (1973), 229--239; doi:10.1016/0012-365X(73)90139-8.
 \bibitem{FDF02} D.~G. Fon-Der-Flaass, New prolific constructions of strongly regular graphs, \emph{Adv. Geom.} \textbf{2} (2002), 301--306.
 \bibitem{GK24} A.~L. Gavrilyuk and V.~V. Kabanov, Strongly regular graphs decomposable into a divisible design graph and a Hoffman coclique, \emph{Des. Codes Cryptogr.} \textbf{92} (2024), 1379--1391; doi:10.1007/s10623-023-01348-9.
+\bibitem{GM82} C.~D. Godsil and B.~D. McKay, Constructing cospectral graphs, \emph{Aequationes Math.} \textbf{25} (1982), 257--268; doi:10.1007/BF02189621.
 \bibitem{Han75} H.~Hanani, Balanced incomplete block designs and related designs, \emph{Discrete Math.} \textbf{11} (1975), 255--369.
 \bibitem{JK07} T.~Junttila and P.~Kaski, Engineering an efficient canonical labeling tool for large and sparse graphs, in: \emph{Proceedings of the Ninth Workshop on Algorithm Engineering and Experiments (ALENEX)}, SIAM, 2007, 135--149.
 \bibitem{Kab23} V.~V. Kabanov, A new construction of strongly regular graphs with parameters of the complement symplectic graph, \emph{Electron. J. Combin.} \textbf{30}(1) (2023), P1.25.
@@ -346,5 +550,115 @@ The construction, including the general form of Theorem~\ref{thm:main}, and the 
 \bibitem{Spe} E.~Spence, Symmetric designs with parameters $(25,9,3)$, data file, \url{https://www.maths.gla.ac.uk/~es/symmdes/25-9-3}.
 \bibitem{Wal71} W.~D. Wallis, Construction of strongly regular graphs using affine designs, \emph{Bull. Austral. Math. Soc.} \textbf{4} (1971), 41--49; corrigenda \textbf{5} (1971), 431.
 \end{thebibliography}
+
+\appendix
+\section{Data for Section~\ref{sec:rem700}}\label{app:data}
+
+The Steiner triple system, forms and flags of Section~\ref{sec:rem700}, as in \texttt{construct/fano700/forms.txt}. Each row gives the tag (\texttt{F} internal, \texttt{E} external), the three sites, the coefficient vectors of $x,y,c$ of the three forms in the order of the sites, and the flags of the second and third positions (\texttt{--} for internal triples). The constants of Construction~\ref{con:family}(iv) are ordered by row and then by position.
+{\scriptsize
+\begin{multicols}{3}
+\begin{verbatim}
+F 0 1 2 022 022 020 --
+F 0 3 4 010 021 022 --
+F 0 5 6 012 020 020 --
+E 0 7 18 101 220 211 --
+E 0 8 17 200 211 120 --
+E 0 9 19 212 110 222 --
+E 0 10 15 221 100 220 --
+E 0 11 22 220 101 202 --
+E 0 12 24 222 102 021 --
+E 0 13 14 210 110 120 --
+E 0 16 23 102 121 011 --
+E 0 20 21 122 121 222 --
+F 1 3 5 021 011 012 --
+F 1 4 6 010 020 012 --
+E 1 7 14 112 221 212 --
+E 1 8 21 102 212 122 --
+E 1 9 22 211 210 011 --
+E 1 10 20 101 222 101 --
+E 1 11 17 200 120 201 --
+E 1 12 19 210 110 221 --
+E 1 13 16 222 211 101 --
+E 1 15 24 110 112 101 --
+E 1 18 23 121 210 111 --
+F 2 3 6 011 020 011 --
+F 2 4 5 012 021 022 --
+E 2 7 19 221 211 211 --
+E 2 8 24 110 201 022 --
+E 2 9 17 222 111 200 --
+E 2 10 18 212 212 201 --
+E 2 11 20 202 102 211 --
+E 2 12 16 120 122 122 --
+E 2 13 15 200 202 211 --
+E 2 14 21 122 111 220 --
+E 2 22 23 201 120 212 --
+E 3 7 16 111 121 120 --
+E 3 8 15 200 100 120 --
+E 3 9 18 212 121 200 --
+E 3 10 17 202 102 110 --
+E 3 11 23 102 222 112 --
+E 3 12 14 211 101 101 aa
+E 3 13 19 110 102 210 -a
+E 3 20 22 112 111 012 a-
+E 3 21 24 120 121 220 aa
+E 4 7 24 112 222 020 -a
+E 4 8 19 210 221 200 -a
+E 4 9 20 202 221 200 aa
+E 4 10 16 220 110 110 -a
+E 4 11 14 121 212 221 aa
+E 4 12 23 211 111 021 aa
+E 4 13 18 222 222 101 aa
+E 4 15 22 100 102 100 aa
+E 4 17 21 201 101 011 aa
+E 5 7 15 202 201 222 -a
+E 5 8 18 111 220 220 -a
+E 5 9 24 200 122 111 -a
+E 5 10 21 212 221 020 aa
+E 5 11 16 211 112 112 aa
+E 5 12 20 221 100 110 aa
+E 5 13 17 220 210 112 aa
+E 5 14 22 201 100 121 aa
+E 5 19 23 120 201 201 aa
+E 6 7 17 211 202 212 -a
+E 6 8 20 220 210 120 -a
+E 6 9 14 102 202 201 -a
+E 6 10 23 222 101 010 aa
+E 6 11 15 120 122 212 aa
+E 6 12 18 202 212 112 aa
+E 6 13 22 200 121 221 aa
+E 6 16 24 212 200 211 aa
+E 6 19 21 221 110 102 aa
+F 7 8 9 010 010 011 --
+F 7 10 11 012 022 010 --
+F 7 12 13 011 011 011 --
+E 7 20 23 210 112 200 aa
+E 7 21 22 100 221 102 aa
+F 8 10 12 021 021 020 --
+F 8 11 13 011 012 012 --
+E 8 14 23 111 220 122 ba
+E 8 16 22 202 201 211 aa
+F 9 10 13 010 020 020 --
+F 9 11 12 012 011 021 --
+E 9 15 23 100 101 220 aa
+E 9 16 21 102 111 100 ba
+E 10 14 24 122 122 121 ba
+E 10 19 22 210 121 222 aa
+E 11 18 21 100 222 210 aa
+E 11 19 24 220 101 100 ba
+E 12 15 21 210 200 101 aa
+E 12 17 22 221 211 020 aa
+E 13 20 24 221 201 102 ba
+E 13 21 23 100 012 120 ba
+F 14 15 16 010 022 022 --
+F 14 17 18 021 011 022 --
+F 14 19 20 011 010 020 --
+F 15 17 19 010 020 011 --
+F 15 18 20 021 010 012 --
+F 16 17 20 010 021 022 --
+F 16 18 19 012 021 021 --
+E 17 23 24 111 101 120 aa
+E 18 22 24 212 110 221 ab
+\end{verbatim}
+\end{multicols}}
 
 \end{document}
